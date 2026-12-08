@@ -42,6 +42,12 @@ from loopgraft.graft.optimizer import (
 )
 
 try:
+    from datasets import Dataset as HFDataset
+except ImportError:
+    HFDataset = None
+
+try:
+    from halo.model_loading.parallel.peft_setup import peft_bf16_autocast as halo_peft_bf16_autocast
     from halo.trainers.grpo.objective.logratio import clamp_ref_logps as halo_clamp_ref_logps
     from halo.trainers.grpo.objective.offline_loss import (
         clamp_negative_advantage_logps as halo_clamp_negative_advantage_logps,
@@ -54,6 +60,7 @@ try:
 
     HAS_HALO_OFFLINE_TRAINER = True
 except ImportError:
+    halo_peft_bf16_autocast = None
     halo_clamp_ref_logps = None
     halo_clamp_negative_advantage_logps = None
     halo_offline_loss = None
@@ -66,7 +73,7 @@ except ImportError:
 
 VALID_GRAFT_MODES = ("joint", "retain", "forget", "penalty", "standard")
 VALID_LOSS_TYPES = ("dapo", "grpo", "dr_grpo")
-VALID_PG_FORMULATIONS = ("log_prob", "prob_weighted")
+VALID_PG_FORMULATIONS = ("reinforce", "log_prob", "prob_weighted")
 KL_LOGRATIO_CLAMP = 5.0
 
 
@@ -111,7 +118,8 @@ def _clamp_negative_advantage_logps(
 
 def _clamp_ref_logps(ref_logps: torch.Tensor, policy_logps: torch.Tensor) -> torch.Tensor:
     if halo_clamp_ref_logps is not None:
-        return halo_clamp_ref_logps(ref_logps, policy_logps)
+        clamped = halo_clamp_ref_logps(ref_logps, policy_logps)
+        return clamped[0] if isinstance(clamped, tuple) else clamped
     return torch.minimum(ref_logps, policy_logps.detach() + KL_LOGRATIO_CLAMP)
 
 
@@ -119,18 +127,26 @@ def _offline_token_objective(
     token_logps: torch.Tensor,
     advantages: torch.Tensor,
     *,
-    pg_formulation: str = "log_prob",
+    token_logps_unclamped: torch.Tensor | None = None,
+    pg_formulation: str = "reinforce",
     beta: float = 0.0,
     ref_token_logps: torch.Tensor | None = None,
+    ref_token_logps_unclamped: torch.Tensor | None = None,
 ) -> torch.Tensor:
+    unclamped_policy = token_logps if token_logps_unclamped is None else token_logps_unclamped
+    unclamped_ref = ref_token_logps if ref_token_logps_unclamped is None else ref_token_logps_unclamped
     if halo_offline_token_objective is not None:
-        return halo_offline_token_objective(
+        halo_pg = "reinforce" if pg_formulation == "log_prob" else pg_formulation
+        per_token_loss, _ = halo_offline_token_objective(
             token_logps,
+            unclamped_policy,
             advantages,
-            pg_formulation=pg_formulation,
+            policy_gradient_formulation=halo_pg,
             beta=beta,
-            ref_token_logps=ref_token_logps,
+            ref_logps=ref_token_logps,
+            ref_logps_unclamped=unclamped_ref,
         )
+        return per_token_loss
     if pg_formulation not in VALID_PG_FORMULATIONS:
         raise ValueError(
             f"Unsupported pg_formulation {pg_formulation!r}; expected one of {VALID_PG_FORMULATIONS}."
@@ -138,7 +154,8 @@ def _offline_token_objective(
     weights = torch.exp(token_logps) if pg_formulation == "prob_weighted" else token_logps
     per_token_loss = -(weights * advantages.unsqueeze(1))
     if beta != 0.0 and ref_token_logps is not None:
-        log_ratio = ref_token_logps - token_logps
+        clamped_ref = _clamp_ref_logps(ref_token_logps, token_logps.detach())
+        log_ratio = clamped_ref - token_logps
         per_token_kl = torch.exp(log_ratio) - log_ratio - 1.0
         per_token_loss = per_token_loss + beta * per_token_kl
     return per_token_loss
@@ -151,9 +168,10 @@ def _offline_loss_normalizer(
     loss_type: str = "dapo",
     max_completion_length: int | None = None,
 ) -> torch.Tensor:
+    token_counts = supervised_mask.sum(dim=1, dtype=torch.float32)
     if halo_offline_loss_normalizer is not None:
         return halo_offline_loss_normalizer(
-            supervised_mask,
+            token_counts,
             group_sizes,
             loss_type=loss_type,
             max_completion_length=max_completion_length,
@@ -164,7 +182,6 @@ def _offline_loss_normalizer(
     if loss_type == "grpo":
         return group_weights.sum()
     if loss_type == "dapo":
-        token_counts = supervised_mask.sum(dim=1, dtype=torch.float32)
         return (token_counts * group_weights).sum()
     if max_completion_length is None:
         raise ValueError("max_completion_length is required for loss_type='dr_grpo'.")
@@ -271,11 +288,33 @@ def _clone_args_with_zero_kl(args: Any) -> tuple[Any, float]:
     real_kl_beta = float(getattr(args, "kl_beta", 0.0))
     if real_kl_beta == 0.0:
         return args, 0.0
-    if is_dataclass(args):
-        return replace(args, kl_beta=0.0), real_kl_beta
+    # Always shallow-copy instead of dataclasses.replace so TrainingArguments.__post_init__ is not re-run.
     cloned = copy.copy(args)
     cloned.kl_beta = 0.0
     return cloned, real_kl_beta
+
+
+def _unwrap_split_moment_optimizer(opt: Any) -> SplitMomentAdamW | None:
+    """Peel Accelerate/wrapper layers (e.g. ``AcceleratedOptimizer.optimizer``) to reach ``SplitMomentAdamW``."""
+    cur = opt
+    seen: set[int] = set()
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        if isinstance(cur, SplitMomentAdamW):
+            return cur
+        inner = getattr(cur, "optimizer", None)
+        if inner is None or inner is cur:
+            break
+        cur = inner
+    return None
+
+
+def _clear_pre_routing_grads(module: nn.Module) -> None:
+    for param in module.parameters():
+        if hasattr(param, "_pre_routing_grad"):
+            param._pre_routing_grad = None
+        if hasattr(param, "_v_routed"):
+            param._v_routed = None
 
 
 def _slice_subbatch(inputs: dict[str, Any], mask: torch.Tensor) -> dict[str, Any]:
@@ -371,33 +410,55 @@ class GraftOfflineGRPOMixin:
                 ) -> Any:
                     total_norm = orig_clip(parameters, max_norm, norm_type)
                     opt = getattr(trainer_ref, "optimizer", None)
-                    if opt is not None and total_norm is not None:
-                        clip_pre_routing_grads_(opt.param_groups, max_norm, total_norm)
+                    inner = _unwrap_split_moment_optimizer(opt)
+                    target_opt = inner if inner is not None else opt
+                    if target_opt is not None and total_norm is not None:
+                        clip_pre_routing_grads_(target_opt.param_groups, max_norm, total_norm)
                     return total_norm
 
                 accelerator.clip_grad_norm_ = _graft_clip_grad_norm_
                 accelerator._graft_clip_wrapped = True
 
-        optimizer = getattr(self, "optimizer", None)
-        if isinstance(optimizer, SplitMomentAdamW) and not getattr(
-            optimizer, "_graft_step_wrapped", False
-        ):
-            orig_step = optimizer.step
-            trainer_ref = self
+        raw_opt = getattr(self, "optimizer", None)
+        split_opt = _unwrap_split_moment_optimizer(raw_opt)
+        if split_opt is not None:
+            self._split_moment_optimizer = split_opt
+            if not getattr(split_opt, "_graft_step_wrapped", False):
+                orig_step = split_opt.step
+                trainer_ref = self
 
-            def _graft_optimizer_step(*step_args: Any, **step_kwargs: Any) -> Any:
-                if optimizer._window is None and (
-                    trainer_ref._current_step_normalizer is not None
-                    or trainer_ref._window_has_retain
-                    or trainer_ref._window_has_forget
-                ):
-                    trainer_ref.configure_optimizer_window()
-                result = orig_step(*step_args, **step_kwargs)
-                trainer_ref._reset_window_state()
-                return result
+                def _graft_optimizer_step(*step_args: Any, **step_kwargs: Any) -> Any:
+                    if split_opt._window is None and (
+                        trainer_ref._current_step_normalizer is not None
+                        or trainer_ref._window_has_retain
+                        or trainer_ref._window_has_forget
+                    ):
+                        trainer_ref.configure_optimizer_window()
+                    result = orig_step(*step_args, **step_kwargs)
+                    trainer_ref._reset_window_state()
+                    return result
 
-            optimizer.step = _graft_optimizer_step
-            optimizer._graft_step_wrapped = True
+                split_opt.step = _graft_optimizer_step
+                split_opt._graft_step_wrapped = True
+
+        # Wrap model.zero_grad (and unwrapped.zero_grad) so HF Trainer's model.zero_grad()
+        # clears _pre_routing_grad / _v_routed alongside .grad instead of leaking across steps.
+        model_obj = getattr(self, "model", None)
+        for mod in (model_obj, _unwrap_model(model_obj) if model_obj is not None else None):
+            if mod is not None and not getattr(mod, "_graft_zero_grad_wrapped", False):
+                orig_zero_grad = mod.zero_grad
+
+                def _graft_zero_grad(
+                    set_to_none: bool = True,
+                    _orig: Callable[..., Any] = orig_zero_grad,
+                    _mod: nn.Module = mod,
+                ) -> Any:
+                    res = _orig(set_to_none=set_to_none)
+                    _clear_pre_routing_grads(_mod)
+                    return res
+
+                mod.zero_grad = _graft_zero_grad
+                mod._graft_zero_grad_wrapped = True
 
     def _reset_window_state(self) -> None:
         self._current_step_normalizer = None
@@ -409,10 +470,19 @@ class GraftOfflineGRPOMixin:
     def _loss_hyperparams(self) -> tuple[str, str, float | None, int | None]:
         args = getattr(self, "args", None)
         loss_type = str(getattr(args, "loss_type", "dapo"))
-        pg_formulation = str(getattr(args, "pg_formulation", "log_prob"))
-        min_log_prob = getattr(args, "min_log_prob", None)
+        pg_formulation = str(
+            getattr(args, "policy_gradient_formulation", None)
+            or getattr(args, "pg_formulation", "reinforce")
+        )
+        # Honor Halo's VariableSchedulerCallback writing live min_log_prob onto unwrapped self.model.
+        model_obj = getattr(self, "model", None)
+        live_min_lp = getattr(model_obj, "min_log_prob", None)
+        if live_min_lp is None and model_obj is not None:
+            live_min_lp = getattr(_unwrap_model(model_obj), "min_log_prob", None)
+        if live_min_lp is None:
+            live_min_lp = getattr(self, "min_log_prob", getattr(args, "min_log_prob", None))
         max_completion_length = getattr(args, "max_completion_length", None)
-        return loss_type, pg_formulation, min_log_prob, max_completion_length
+        return loss_type, pg_formulation, live_min_lp, max_completion_length
 
     def _compute_single_microbatch_norms(
         self,
@@ -500,13 +570,14 @@ class GraftOfflineGRPOMixin:
         ref_for_loss: torch.Tensor | None = None
         if ref_logps is not None:
             ref_for_loss = _clamp_negative_advantage_logps(ref_logps, advantages, min_log_prob)
-            ref_for_loss = _clamp_ref_logps(ref_for_loss, logps_for_loss.detach())
         return _offline_token_objective(
             logps_for_loss,
             advantages,
+            token_logps_unclamped=logps,
             pg_formulation=pg_formulation,
             beta=self.graft_kl_beta,
             ref_token_logps=ref_for_loss,
+            ref_token_logps_unclamped=ref_logps,
         )
 
     def _compute_completion_logps(
@@ -514,7 +585,28 @@ class GraftOfflineGRPOMixin:
         model: nn.Module,
         sub_inputs: dict[str, Any],
     ) -> torch.Tensor:
+        # Inside Halo's OfflineGRPOTrainer, delegate to Halo's chunked / logits_to_keep logprob scorer
+        # so Inkling-2-Mini never materializes full [B, P+C, V] logits in fp32.
+        joined_fn = getattr(self, "_joined_rows", None)
+        per_tok_fn = getattr(self, "_get_per_token_logps", None)
+        if callable(joined_fn) and callable(per_tok_fn):
+            input_ids, attention_mask, logits_to_keep, vision_inputs = joined_fn(sub_inputs)
+            return per_tok_fn(model, input_ids, attention_mask, logits_to_keep, vision_inputs)
         return _compute_completion_logps_standalone(model, sub_inputs)
+
+    def _loss_autocast_stack(self) -> ExitStack:
+        stack = ExitStack()
+        ctx_fn = getattr(self, "compute_loss_context_manager", None)
+        if callable(ctx_fn):
+            stack.enter_context(ctx_fn())
+        if halo_peft_bf16_autocast is not None:
+            accel = getattr(self, "accelerator", None)
+            dev = getattr(accel, "device", None) if accel is not None else None
+            if dev is not None:
+                stack.enter_context(
+                    halo_peft_bf16_autocast(bool(getattr(self, "_peft_has_been_casted_to_bf16", False)), dev)
+                )
+        return stack
 
     def _get_ref_logps_for_subbatch(
         self,
@@ -591,7 +683,8 @@ class GraftOfflineGRPOMixin:
         forget_scale: float | None,
         adapter_mode: str,
     ) -> torch.Tensor:
-        ref_logps = self._get_ref_logps_for_subbatch(model, sub_inputs)
+        with self._loss_autocast_stack():
+            ref_logps = self._get_ref_logps_for_subbatch(model, sub_inputs)
         has_dual = hasattr(unwrapped, "peft_config") and "forget" in getattr(
             unwrapped, "peft_config", {}
         )
@@ -623,12 +716,13 @@ class GraftOfflineGRPOMixin:
                     register_capture_scale_hooks(forget_params, forget_scale, capture_pre_routing=True)
                 )
 
-            sub_loss = self._subbatch_loss(
-                model,
-                sub_inputs,
-                normalizer=normalizer,
-                ref_logps=ref_logps,
-            )
+            with self._loss_autocast_stack():
+                sub_loss = self._subbatch_loss(
+                    model,
+                    sub_inputs,
+                    normalizer=normalizer,
+                    ref_logps=ref_logps,
+                )
             self._backward_subbatch(sub_loss, hooks)
             return sub_loss.detach()
         except Exception:
@@ -791,11 +885,13 @@ class GraftOfflineGRPOMixin:
 
     def configure_optimizer_window(self, *, record_diagnostics: bool = False) -> None:
         """Apply current window participation and active mask to ``SplitMomentAdamW``."""
-        optimizer = getattr(self, "optimizer", None)
-        if not isinstance(optimizer, SplitMomentAdamW):
+        split_opt = _unwrap_split_moment_optimizer(getattr(self, "optimizer", None))
+        if split_opt is None:
+            split_opt = getattr(self, "_split_moment_optimizer", None)
+        if not isinstance(split_opt, SplitMomentAdamW):
             return
         participation, active = self.compute_window_participation()
-        optimizer.set_window(
+        split_opt.set_window(
             participation=participation,
             active=active,
             v_floor=self.graft_config.v_floor,
@@ -811,15 +907,29 @@ class GraftOfflineGRPOMixin:
         record_diagnostics: bool = False,
     ) -> tuple[float | None, float | None]:
         """Clip routed + pre-routing gradients together and arm ``SplitMomentAdamW``."""
-        optimizer = getattr(self, "optimizer", None)
-        if optimizer is None:
+        raw_opt = getattr(self, "optimizer", None)
+        split_opt = _unwrap_split_moment_optimizer(raw_opt)
+        target_opt = split_opt if split_opt is not None else raw_opt
+        if target_opt is None:
             raise RuntimeError("Trainer optimizer must be initialized before finalizing step gradients.")
         norm_limit = self.graft_config.max_grad_norm if max_grad_norm is None else max_grad_norm
         total_norm, clip_coef = clip_routed_and_pre_routing_grads_(
-            optimizer.param_groups, norm_limit
+            target_opt.param_groups, norm_limit
         )
         self.configure_optimizer_window(record_diagnostics=record_diagnostics)
         return total_norm, clip_coef
+
+    def compute_loss(
+        self,
+        model: nn.Module,
+        inputs: dict[str, Any],
+        return_outputs: bool = False,
+        num_items_in_batch: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Route ``Trainer.evaluate()`` / ``prediction_step`` to ``compute_eval_loss``."""
+        if return_outputs:
+            raise ValueError("GraftOfflineGRPOTrainer does not support returning outputs.")
+        return self.compute_eval_loss(model, inputs)
 
     def compute_eval_loss(self, model: nn.Module, inputs: dict[str, Any]) -> torch.Tensor:
         """Evaluate loss, defaulting to ``retain``-only when ``eval_retain_only=True``."""
@@ -831,7 +941,7 @@ class GraftOfflineGRPOMixin:
         if use_retain_only:
             activate_retain_only(unwrapped)
         try:
-            with torch.no_grad():
+            with torch.no_grad(), self._loss_autocast_stack():
                 device = inputs["completion_input_ids"].device
                 norm_all, _, _, _ = self._compute_single_microbatch_norms(inputs, device)
                 ref_logps = self._get_ref_logps_for_subbatch(model, inputs)
@@ -926,6 +1036,11 @@ class GraftOfflineGRPOTrainer(GraftOfflineGRPOMixin, _BaseTrainer):
         resolved_cfg = _resolve_graft_config(args, graft_config)
         args_for_super, real_kl_beta = _clone_args_with_zero_kl(args)
 
+        max_prompt_len = getattr(args, "max_prompt_length", None)
+        max_comp_len = getattr(args, "max_completion_length", None)
+        model_cfg = getattr(model, "config", None)
+        gen_cfg = getattr(model, "generation_config", None)
+
         if train_dataset is not None and not is_pretokenized_graft_dataset(train_dataset):
             if processing_class is None:
                 raise ValueError(
@@ -937,7 +1052,13 @@ class GraftOfflineGRPOTrainer(GraftOfflineGRPOMixin, _BaseTrainer):
                 penalty_lambda=(
                     resolved_cfg.penalty_lambda if resolved_cfg.graft_mode == "penalty" else None
                 ),
+                max_prompt_length=max_prompt_len,
+                max_completion_length=max_comp_len,
+                model_config=model_cfg,
+                generation_config=gen_cfg,
             )
+            if HAS_HALO_OFFLINE_TRAINER and HFDataset is not None and isinstance(train_dataset, list):
+                train_dataset = HFDataset.from_list(train_dataset)
         if eval_dataset is not None and not is_pretokenized_graft_dataset(eval_dataset):
             if processing_class is None:
                 raise ValueError(
@@ -947,7 +1068,13 @@ class GraftOfflineGRPOTrainer(GraftOfflineGRPOMixin, _BaseTrainer):
                 eval_dataset,
                 processing_class=processing_class,
                 penalty_lambda=None,
+                max_prompt_length=max_prompt_len,
+                max_completion_length=max_comp_len,
+                model_config=model_cfg,
+                generation_config=gen_cfg,
             )
+            if HAS_HALO_OFFLINE_TRAINER and HFDataset is not None and isinstance(eval_dataset, list):
+                eval_dataset = HFDataset.from_list(eval_dataset)
 
         if HAS_HALO_OFFLINE_TRAINER and halo_offline_trainer_mod is not None:
             orig_tokenize: Callable[..., Any] = halo_offline_trainer_mod.tokenize_offline_splits

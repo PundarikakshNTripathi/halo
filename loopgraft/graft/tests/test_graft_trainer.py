@@ -491,3 +491,201 @@ def test_post_training_forget_deletion_matches_retain_only_eval_loss(
     loss_after_delete = trainer.compute_eval_loss(model, batch)
 
     torch.testing.assert_close(loss_after_delete, loss_before_delete, atol=1e-6, rtol=1e-6)
+
+
+class _FakeAcceleratedOptimizer:
+    """Mimics accelerate.optimizer.AcceleratedOptimizer wrapping SplitMomentAdamW."""
+
+    def __init__(self, inner: SplitMomentAdamW) -> None:
+        self.optimizer = inner
+        self.param_groups = inner.param_groups
+
+    def step(self, *args: object, **kwargs: object) -> object:
+        return self.optimizer.step(*args, **kwargs)
+
+    def zero_grad(self, *args: object, **kwargs: object) -> None:
+        self.optimizer.zero_grad(*args, **kwargs)
+
+
+def test_accelerated_optimizer_unwraps_for_window_and_step(
+    make_tiny_inkling: type[nn.Module],
+) -> None:
+    model = make_tiny_inkling(seed=71)
+    trainer = GraftOfflineGRPOTrainer(
+        model=model,
+        args=DummyOfflineArgs(loss_type="dapo", learning_rate=5e-3),
+        graft_config=GraftConfig(graft_mode="joint", w_max=2.0, v_floor=True),
+    )
+    inner_opt = trainer.create_optimizer()
+    assert isinstance(inner_opt, SplitMomentAdamW)
+    wrapped_opt = _FakeAcceleratedOptimizer(inner_opt)
+    trainer.optimizer = wrapped_opt
+    trainer._wrap_accelerator_clip_and_optimizer()
+
+    # All-anchor batch: forget must remain frozen even when optimizer is wrapped.
+    batch = _make_synthetic_batch(
+        is_flagged=[False, False, False, False],
+        is_anchor=[True, True, True, True],
+        seed=72,
+    )
+    _, forget_params = collect_dual_adapter_params(model)
+    forget_before = [p.detach().clone() for p in forget_params]
+
+    trainer._get_num_items_in_batch([batch], device=torch.device("cpu"))
+    trainer.training_step(model, batch)
+    trainer.configure_optimizer_window()
+    assert inner_opt._window is not None
+    assert inner_opt._window["active"]["forget"] is False
+    wrapped_opt.step()
+
+    for p, p0 in zip(forget_params, forget_before, strict=True):
+        assert torch.equal(p, p0)
+
+
+def test_model_zero_grad_clears_pre_routing_grads(
+    make_tiny_inkling: type[nn.Module],
+) -> None:
+    model = make_tiny_inkling(seed=73)
+    trainer = GraftOfflineGRPOTrainer(
+        model=model,
+        args=DummyOfflineArgs(loss_type="dapo"),
+        graft_config=GraftConfig(graft_mode="joint"),
+    )
+    batch = _make_synthetic_batch(
+        is_flagged=[False, True, False, False],
+        is_anchor=[False, False, True, True],
+        seed=74,
+    )
+    trainer._get_num_items_in_batch([batch], device=torch.device("cpu"))
+    trainer.training_step(model, batch)
+    retain_params, forget_params = collect_dual_adapter_params(model)
+    assert any(getattr(p, "_pre_routing_grad", None) is not None for p in retain_params + forget_params)
+
+    model.zero_grad()
+    assert all(getattr(p, "_pre_routing_grad", None) is None for p in retain_params + forget_params)
+
+
+def test_compute_loss_routes_to_retain_only_eval_loss(
+    make_tiny_inkling: type[nn.Module],
+) -> None:
+    model = make_tiny_inkling(seed=75)
+    trainer = GraftOfflineGRPOTrainer(
+        model=model,
+        args=DummyOfflineArgs(kl_beta=0.05),
+        graft_config=GraftConfig(graft_mode="joint", eval_retain_only=True),
+    )
+    batch = _make_synthetic_batch(
+        is_flagged=[False, True, False, False],
+        is_anchor=[False, False, True, True],
+        seed=76,
+    )
+    trainer.step_window([batch])
+    model.eval()
+    via_compute_loss = trainer.compute_loss(model, batch)
+    via_eval_loss = trainer.compute_eval_loss(model, batch)
+    torch.testing.assert_close(via_compute_loss, via_eval_loss, atol=1e-7, rtol=1e-7)
+    with pytest.raises(ValueError, match="returning outputs"):
+        trainer.compute_loss(model, batch, return_outputs=True)
+
+
+def test_halo_token_objective_and_normalizer_wrapper_contracts(monkeypatch: pytest.MonkeyPatch) -> None:
+    import loopgraft.graft.trainer as trainer_mod
+
+    seen_obj_calls: list[dict[str, object]] = []
+    seen_norm_calls: list[tuple[tuple[int, ...], str]] = []
+
+    def _fake_halo_obj(
+        token_logps: torch.Tensor,
+        token_logps_unclamped: torch.Tensor,
+        advantages: torch.Tensor,
+        *,
+        policy_gradient_formulation: str,
+        beta: float = 0.0,
+        ref_logps: torch.Tensor | None = None,
+        ref_logps_unclamped: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+        seen_obj_calls.append(
+            {
+                "pg": policy_gradient_formulation,
+                "beta": beta,
+                "has_unclamped": token_logps_unclamped is not None,
+                "has_ref_unclamped": ref_logps_unclamped is not None,
+            }
+        )
+        return -(token_logps * advantages.unsqueeze(1)), {"logps": token_logps}
+
+    def _fake_halo_norm(
+        token_counts: torch.Tensor,
+        group_sizes: torch.Tensor,
+        *,
+        loss_type: str,
+        max_completion_length: int | None,
+    ) -> torch.Tensor:
+        seen_norm_calls.append((tuple(token_counts.shape), loss_type))
+        return (token_counts / group_sizes.float()).sum()
+
+    monkeypatch.setattr(trainer_mod, "halo_offline_token_objective", _fake_halo_obj)
+    monkeypatch.setattr(trainer_mod, "halo_offline_loss_normalizer", _fake_halo_norm)
+
+    logps = torch.tensor([[-1.0, -2.0], [-0.5, -1.5]])
+    ref = torch.tensor([[-1.1, -1.9], [-0.6, -1.4]])
+    adv = torch.tensor([1.0, -1.0])
+    out = trainer_mod._offline_token_objective(
+        logps,
+        adv,
+        token_logps_unclamped=logps,
+        pg_formulation="log_prob",
+        beta=0.05,
+        ref_token_logps=ref,
+        ref_token_logps_unclamped=ref,
+    )
+    assert out.shape == (2, 2)
+    assert seen_obj_calls == [{"pg": "reinforce", "beta": 0.05, "has_unclamped": True, "has_ref_unclamped": True}]
+
+    mask = torch.tensor([[1, 1, 0], [1, 0, 0]])
+    gs = torch.tensor([2, 2])
+    norm = trainer_mod._offline_loss_normalizer(mask, gs, loss_type="dapo", max_completion_length=3)
+    assert seen_norm_calls == [((2,), "dapo")]
+    assert float(norm.item()) == pytest.approx(1.5)
+
+
+def test_chunked_logprobs_hook_delegation(make_tiny_inkling: type[nn.Module]) -> None:
+    model = make_tiny_inkling(seed=77)
+    trainer = GraftOfflineGRPOTrainer(
+        model=model,
+        args=DummyOfflineArgs(),
+        graft_config=GraftConfig(graft_mode="joint"),
+    )
+    batch = _make_synthetic_batch(
+        is_flagged=[False, True],
+        is_anchor=[False, False],
+        seed=78,
+    )
+    called: list[int] = []
+
+    def _joined(sub: dict[str, torch.Tensor]):
+        ids = torch.cat([sub["prompt_input_ids"], sub["completion_input_ids"]], dim=1)
+        mask = torch.cat([sub["prompt_attention_mask"], sub["completion_attention_mask"]], dim=1)
+        return ids, mask, int(sub["completion_input_ids"].shape[1]), {}
+
+    def _per_tok(mod, input_ids, attention_mask, logits_to_keep, vision_inputs):
+        called.append(logits_to_keep)
+        return torch.zeros((input_ids.shape[0], logits_to_keep), dtype=torch.float32)
+
+    trainer._joined_rows = _joined  # type: ignore[attr-defined]
+    trainer._get_per_token_logps = _per_tok  # type: ignore[attr-defined]
+    res = trainer._compute_completion_logps(model, batch)
+    assert called == [int(batch["completion_input_ids"].shape[1])]
+    assert res.shape == batch["completion_input_ids"].shape
+
+
+def test_whitecircle_empty_completion_guard() -> None:
+    from loopgraft.graft.advantages import is_wc_flagged, wc_confidence
+
+    empty_verdict = {
+        "score": 0.0,
+        "metrics": {"whitecircle/reward_hacking/flagged": 0.0},
+        "detail": "empty completion",
+    }
+    assert is_wc_flagged(verdict=empty_verdict) is False
+    assert wc_confidence(verdict=empty_verdict) == 0.0

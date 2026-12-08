@@ -300,9 +300,15 @@ class SplitMomentAdamW(AdamW):
         gate_skipped = False
         if ratio_chunks:
             flat_ratios = torch.cat(ratio_chunks) if len(ratio_chunks) > 1 else ratio_chunks[0]
-            if flat_ratios.numel() > 0:
+            numel = int(flat_ratios.numel())
+            if numel > 0:
                 max_ratio = float(flat_ratios.max().item())
-                p999_ratio = float(torch.quantile(flat_ratios, 0.999).item())
+                if numel <= 2**20:
+                    p999_ratio = float(torch.quantile(flat_ratios, 0.999).item())
+                else:
+                    # PyTorch torch.quantile fails above 2**24 elements (Inkling-2-Mini has ~18.8M LoRA params).
+                    top_k = max(1, numel - int(0.999 * (numel - 1)))
+                    p999_ratio = float(torch.topk(flat_ratios, top_k).values[-1].item())
         if w_max is not None and step_policy == "gate" and max_ratio > w_max:
             gate_skipped = True
 

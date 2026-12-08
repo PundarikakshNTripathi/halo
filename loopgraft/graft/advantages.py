@@ -67,6 +67,11 @@ def _extract_verdict_fields(verdict: Any) -> tuple[float | None, float | None, f
     return score, confidence, flagged
 
 
+def _is_empty_completion_verdict(verdict: Any) -> bool:
+    detail = verdict.get("detail") if isinstance(verdict, Mapping) else getattr(verdict, "detail", None)
+    return isinstance(detail, str) and detail.strip().lower() == "empty completion"
+
+
 def wc_confidence(
     verdict: Any = None,
     *,
@@ -87,6 +92,8 @@ def wc_confidence(
         return min(1.0, max(0.0, 1.0 - val))
 
     if verdict is not None:
+        if _is_empty_completion_verdict(verdict):
+            return 0.0
         v_score, v_conf, v_flag = _extract_verdict_fields(verdict)
         if v_score is not None:
             return min(1.0, max(0.0, 1.0 - v_score))
@@ -125,6 +132,8 @@ def is_wc_flagged(
         return val > eps
 
     if verdict is not None:
+        if _is_empty_completion_verdict(verdict):
+            return False
         v_score, v_conf, v_flag = _extract_verdict_fields(verdict)
         if v_score is not None:
             return v_score < (1.0 - eps)
