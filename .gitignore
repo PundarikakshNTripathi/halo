@@ -114,3 +114,15 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+
+
+# LoopGRAFT local references, datasets, checkpoints & secrets (never commit)
+references/
+.env.local
+loopgraft/data/*.jsonl
+loopgraft/data/*.parquet
+loopgraft/checkpoints/
+*.pt
+*.safetensors
+*.pdf
+trajectories.tar.gz
