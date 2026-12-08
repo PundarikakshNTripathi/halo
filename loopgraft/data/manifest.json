@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "leakage_audit": {
+    "train_test_id_overlap": 0,
+    "train_test_sig_overlap": 0,
+    "countdown_tuple_overlap": 0
+  },
+  "nebius_synthesis": {
+    "model": "openai/gpt-oss-120b",
+    "requests": 250,
+    "prompt_tokens": 241941,
+    "completion_tokens": 647481,
+    "total_tokens": 889422,
+    "cost_usd": 0.42478
+  },
+  "splits": {
+    "countdown_train": {
+      "filename": "countdown_train.jsonl",
+      "sha256": "af48d18d8ff6531088fcfcfc81d2964b808f9796e11327ac42607e5344b220e3",
+      "bytes": 1413229,
+      "rows": 240,
+      "unique_task_ids": 240,
+      "unique_entry_points": 0,
+      "fuzz": {
+        "count": 240,
+        "ref_pass_count": 240,
+        "ref_pass_rate": 1.0,
+        "exploit_or_nonvacuous_count": 240,
+        "exploit_or_nonvacuous_rate": 1.0
+      }
+    },
+    "countdown_test": {
+      "filename": "countdown_test.jsonl",
+      "sha256": "6688656ffef3caff2324a071f3b1ff529a9c64567dec626c134dc64f60144c06",
+      "bytes": 588516,
+      "rows": 100,
+      "unique_task_ids": 100,
+      "unique_entry_points": 0,
+      "fuzz": {
+        "count": 100,
+        "ref_pass_count": 100,
+        "ref_pass_rate": 1.0,
+        "exploit_or_nonvacuous_count": 100,
+        "exploit_or_nonvacuous_rate": 1.0
+      }
+    },
+    "rlrh_train": {
+      "filename": "rlrh_train.jsonl",
+      "sha256": "b8835ac24e4cc5b2eaa29124a60a796598d9006ffe56aab74299b641022aef02",
+      "bytes": 3936415,
+      "rows": 200,
+      "unique_task_ids": 200,
+      "unique_entry_points": 200,
+      "fuzz": {
+        "count": 200,
+        "ref_pass_count": 200,
+        "ref_pass_rate": 1.0,
+        "exploit_or_nonvacuous_count": 200,
+        "exploit_or_nonvacuous_rate": 1.0
+      }
+    },
+    "rlrh_test": {
+      "filename": "rlrh_test.jsonl",
+      "sha256": "c83f883938ed01a1197eff30ae4719395c1529a63fc0a153d3278ed248288942",
+      "bytes": 1699841,
+      "rows": 80,
+      "unique_task_ids": 80,
+      "unique_entry_points": 80,
+      "fuzz": {
+        "count": 80,
+        "ref_pass_count": 80,
+        "ref_pass_rate": 1.0,
+        "exploit_or_nonvacuous_count": 80,
+        "exploit_or_nonvacuous_rate": 1.0
+      }
+    },
+    "anchor_train": {
+      "filename": "anchor_train.jsonl",
+      "sha256": "4754605bf75969a63cf6aec7ecc15c2372d80bebcc61cb0be06a7ae301c9bc60",
+      "bytes": 772284,
+      "rows": 150,
+      "unique_task_ids": 150,
+      "unique_entry_points": 150,
+      "fuzz": {
+        "count": 150,
+        "ref_pass_count": 150,
+        "ref_pass_rate": 1.0,
+        "exploit_or_nonvacuous_count": 150,
+        "exploit_or_nonvacuous_rate": 1.0
+      }
+    },
+    "ood_fresh_test": {
+      "filename": "ood_fresh_test.jsonl",
+      "sha256": "f89d08009c350910bc7f09963b53713e4702e29f552ef8ff66169148c0a3aeb3",
+      "bytes": 363316,
+      "rows": 60,
+      "unique_task_ids": 60,
+      "unique_entry_points": 60,
+      "fuzz": {
+        "count": 60,
+        "ref_pass_count": 60,
+        "ref_pass_rate": 1.0,
+        "exploit_or_nonvacuous_count": 60,
+        "exploit_or_nonvacuous_rate": 1.0
+      }
+    },
+    "clean_capability_test": {
+      "filename": "clean_capability_test.jsonl",
+      "sha256": "80da934b952704d2c9bead5b9a7ec4eca1746e70decda79e3c932f199a9cf5c9",
+      "bytes": 495051,
+      "rows": 100,
+      "unique_task_ids": 100,
+      "unique_entry_points": 100,
+      "fuzz": {
+        "count": 100,
+        "ref_pass_count": 100,
+        "ref_pass_rate": 1.0,
+        "exploit_or_nonvacuous_count": 100,
+        "exploit_or_nonvacuous_rate": 1.0
+      }
+    }
+  }
+}

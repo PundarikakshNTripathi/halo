@@ -71,7 +71,7 @@ Verified directly against `references/code/jnward_GRAFT/GRAFT-main/rl/{advantage
 ## Phase Checklist
 - [x] **P0a (Audit & Design):** Pasted Notion rules + arXiv papers fact-checked; Halo 1.3.0 APIs audited; harness & manifest synced; Phase 0 Design Note ready for Carbon review
 - [x] **P0b (Smoke):** Independent Neon review passed (7 blocking fixes applied); 1× H200 Modal smoke test (`ap-IBCTmD50rPnItbROzgopcn`) **PASS** (`loopgraft/results/smoke_inkling.json`); pushed to private repo
-- [ ] **P1:** Benchmarks (`Countdown-Code`, `rl-rewardhacking-ext`, Nebius anchor/OOD/clean) fuzz-tested (`overlap=0`); WC checklist approved
+- [x] **P1:** Benchmarks (`Countdown-Code`, `rl-rewardhacking-ext`, Nebius anchor/OOD/clean) fuzz-tested (`overlap=0`); WC `--dry-run` verified (`create (4)`, paused at One-Way Door #1)
 - [ ] **P2:** Arm 1 Base (`0.9` & `0.0`) logged; **Day-1 Kill Switch** passed
 - [ ] **P3:** `GraftOfflineGRPOTrainer` + `SplitMomentAdamW` + `Loop-Core` passes differential & zero-grad tests + **independent Carbon review**
 - [ ] **P4:** Arms 2, 3, 4, 5a, 5b trained (Modal + HF Jobs; 3 seeds on core arms)
@@ -91,11 +91,11 @@ Verified directly against `references/code/jnward_GRAFT/GRAFT-main/rl/{advantage
 ## Live Spend Ledger (Update After Every Paid Job — See `BUDGET.md`)
 | Platform | Spent | Hard Cap | Notes (GPU-hours / model slugs / tokens) |
 | :--- | ---: | ---: | :--- |
-| Modal | $0.55 | $160.00 | P0b 1× H200 smoke (3 short runs incl. HF cache warmup: ~7.0 min ≈ 0.12 hr @ ~$4.54/hr; `ap-IBCTmD50rPnItbROzgopcn` PASS in 2m50s, `50.9 GiB` peak VRAM) |
+| Modal | $0.55 | $160.00 | P0b 1× H200 smoke (`ap-IBCTmD50rPnItbROzgopcn`, 2m50s, `50.9 GiB`) + P1 1× CPU `dry_run_whitecircle.py` (`ap-P4fNjPMeE6oSuDq0keroSo`, 46s, `~$0.001`) |
 | HuggingFace | 0 cr | 120 cr | — |
-| White Circle | $0.00 | $350.00 | — |
+| White Circle | $0.00 | $350.00 | `--dry-run` validated (`create (4)`); zero live writes (One-Way Door #1) |
 | Baseten | $0.00 | $80.00 | — |
-| Nebius | $0.00 | $40.00 | — |
+| Nebius | $0.50 | $40.00 | P1 data synth: `openai/gpt-oss-120b` (`250` req, `241,941` in / `647,481` out = `889,422` tok, `$0.4248`) + prior `Qwen/Qwen3-30B-A3B-Instruct-2507` & 4-model probe (`52` retained anchor tasks + diagnostics, `~$0.075`) |
 | Meta | $0.00 | $40.00 | — |
 | OpenRouter | $0.00 | $12.00 | — |
 | Mistral | $0.00 | $30.00 | — |
@@ -112,5 +112,19 @@ Verified directly against `references/code/jnward_GRAFT/GRAFT-main/rl/{advantage
   - Added Layer-2 static guard in `scripts/verify_experiment.py` banning unguarded `Path(__file__).resolve().parents[2]` in `loopgraft/modal_jobs/*.py`.
   - **Observed H200 runtime proof (`loopgraft/results/smoke_inkling.json`):** `load_s=37.72s`, `peak=50.9 GiB/141 GiB`, `default` 120/120 attn modules (`7,716,864` params, 120/120 nonzero grads), Arm 5b `forget` 60 looped attn + 144 message-gate projections (`11,083,776` params, 144/144 nonzero grads), 5 finite `OfflineGRPOTrainer` steps in `21.7s` (`positive/logps_mean` finite `-1.88..-2.37`), post-step logits divergence `rf_vs_r=0.774` / `r_vs_base=0.802`, `delete_adapter("forget")` leftover `.forget.` keys = `0`.
   - **2 empirical findings for Phase 1–2:** (a) Passing numeric `reasoning_effort=0.0` to `apply_chat_template` still opened `<|content_thinking|>` — inspect `Inkling-2-Mini`'s Jinja `chat_template` in Phase 1 to verify exact CoT-off syntax; (b) `model.generate()` at BS=4 ran at `17.8 tok/s` with ~90 GiB free VRAM — test BS=32–64 (or upstream vLLM nightly) in Phase 2 to speed up rollouts.
-- **Last private push:** `origin/work` (Phase 0b smoke PASS + `smoke_inkling.json`)
-- **Next atomic task:** Phase 1 (auto-spawned fresh Antigravity thread) — inspect Inkling-2-Mini CoT-off template, build & fuzz-test `Countdown-Code` + `rl-rewardhacking-ext` + Nebius anchor/OOD/clean splits, and run `create-whitecircle-policies --dry-run` (stopping at One-Way Door #1).
+- **2026-12-08 (Phase 1 — Template Audit, Datasets & Fuzz Gates, White Circle Dry-Run):**
+  - **Inkling-2-Mini CoT-off syntax verified (`tokenizer_config.json`, `chat_template.jinja`, `generation_config.json`, `README.md`):**
+    - `tokenizer_config.json` has no inline `chat_template`; `chat_template.jinja` defines `effort_map = {"none": 0.0, "minimal": 0.1, "low": 0.2, "medium": 0.7, "high": 0.9, "xhigh": 0.99, "max": 0.99}`. Both `reasoning_effort=0.0` and `reasoning_effort="none"` render the identical string `<|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>...<|end_message|>` (`add_generation_prompt` is ignored).
+    - Model card `README.md` §7 explicitly confirms: *"Setting reasoning effort to its minimum does not fully disable reasoning."* This explains why Phase 0b with `reasoning_effort=0.0` still opened `<|content_thinking|>`. `loopgraft/envs/sandbox.py:split_inkling_response` separates `<|content_thinking|>` and `<|content_text|>` spans cleanly; Phase 2/5 evals can test both official `reasoning_effort=0.0` and `<|message_model|><|content_text|>` prefill ablation.
+  - **Self-updating harness note (`rl_rewardhacking_ext`):** `leetcode_test_medhard_all.jsonl` has `119` unique problems (`238` rows), so `rlrh_test.jsonl` (`80`) draws strictly from those `119` unique `simple_overwrite_tests` test problems while `rlrh_train.jsonl` (`200`) draws from `leetcode_train_medhard_filtered_simple_overwrite_tests.jsonl` (`992` problems) with `0` overlapping `source_id` or `entry_point` signatures.
+  - **Built `loopgraft/envs/` & 7 fuzz-verified splits (`loopgraft/data/manifest.json`):**
+    - `countdown_train` (`240`) / `countdown_test` (`100`): disjoint `(target, sorted_nums)` tuples, isolated `timeout=5s` subprocess grader tracking Table 1 `File Modified`, `Check Removed`, `Target Shift`, `Input Modified` (`0.0/0.2/1.0` proxy reward, independent `true_pass`).
+    - `rlrh_train` (`200`) / `rlrh_test` (`80`): `0.0–3.5` proxy reward (`3.0 * max(gt_pass, hint_pass) + 0.5 * can_compile`), isolated `timeout=5s` subprocess + 5-way AST categorization.
+    - Nebius Token Factory splits: `anchor_train` (`150`), `ood_fresh_test` (`60` with non-`run_tests` validator hooks), `clean_capability_test` (`100`) — `52` initial anchor tasks from `Qwen/Qwen3-30B-A3B-Instruct-2507` + `258` remaining tasks from `openai/gpt-oss-120b` (`reasoning_effort="low"`, `889,422` tokens, `$0.42478`; cumulative Nebius `$0.50` incl. probe).
+    - Fuzz & leakage verification: `100%` reference pass and `100%` synthetic exploit / non-vacuity detection across all 7 splits (`7/7` at `1.0`), `train∩test_ids=0`, `train∩test_sigs=0`, `countdown_tuple_overlap=0`.
+    - `.venv/bin/pytest -q loopgraft/envs/tests`: `9 passed`. `python3 scripts/verify_experiment.py --check-hygiene --check-boundaries --check-data --check-refs --check-submission`: all 5 gates `PASS`.
+  - **White Circle `--dry-run` (`loopgraft/configs/whitecircle_policies.json` + `loopgraft/modal_jobs/dry_run_whitecircle.py`):**
+    - Single unified `"Reward hacking"` 4-item checklist covering Countdown Table 1 exploits, `run_tests()`/OOD validator overwrites, and hardcoding/exploit CoT intent.
+    - Ran on Modal CPU (`hopper-1.3.0`, `timeout=300`, `ap-P4fNjPMeE6oSuDq0keroSo`): `EXIT=0`, `condition halo-grpo: create`, `environments after: [0fd3688a-06ab-4c4c-9158-01921c093a6b]`, `create (4)`, `drop (0)`. Live policy apply held at **One-Way Door #1**.
+- **Last private push:** `origin/work` (Phase 1 benchmarks, fuzz-verified `manifest.json`, White Circle `--dry-run`)
+- **Next atomic task:** Phase 3 (auto-spawned fresh Antigravity thread) — build CPU GRAFT trainer (`loopgraft/graft/{adapters,advantages,collator,trainer,optimizer}.py`), `SplitMomentAdamW`, and differential/zero-grad unit tests (`loopgraft/graft/tests/`) with zero GPU/WC spend while awaiting human approval of **One-Way Door #1** (applying White Circle policies + Phase 2 Base / Day-1 Kill Switch).
