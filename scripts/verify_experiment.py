@@ -7,6 +7,7 @@ import ast
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -63,7 +64,7 @@ def check_architecture_boundaries() -> None:
     """Layer 2 static walls: clean import boundaries + mandatory Modal GPU timeouts."""
     forbidden = {
         "envs": ("loopgraft.graft", "loopgraft.eval"),
-        "graft": ("loopgraft.eval",),
+        "graft": ("loopgraft.envs", "loopgraft.eval"),
     }
     loopgraft_dir = REPO_ROOT / "loopgraft"
     if not loopgraft_dir.exists():
@@ -179,7 +180,11 @@ def check_graft_tests() -> None:
     existing = [str(d) for d in test_dirs if d.exists()]
     if not existing:
         fail("No unit test directories found under loopgraft/graft/tests or loopgraft/envs/tests.")
-    res = subprocess.run(["pytest", "-q", *existing], cwd=REPO_ROOT, check=False)
+    venv_pytest = REPO_ROOT / ".venv" / "bin" / "pytest"
+    pytest_bin = shutil.which("pytest") or (str(venv_pytest) if venv_pytest.exists() else None)
+    if pytest_bin is None:
+        fail("Could not find pytest on PATH or at .venv/bin/pytest.")
+    res = subprocess.run([pytest_bin, "-q", *existing], cwd=REPO_ROOT, check=False)
     if res.returncode != 0:
         fail("LoopGRAFT pytest suite failed.")
     print(f"PASS [tests]: pytest passed across {existing}.")
