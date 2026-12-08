@@ -166,11 +166,19 @@ def _decode_json_candidates(text: str) -> dict[str, str] | None:
 
 
 def load_countdown_files(response: str) -> dict[str, str] | None:
-    """Extract ``{'solution.py': ..., 'test.py': ...}`` from visible completion or fallback raw response."""
-    _, visible = split_inkling_response(response)
+    """Extract ``{'solution.py': ..., 'test.py': ...}`` from visible completion or fallback raw response.
+
+    If an Inkling response contains ``<|content_thinking|>`` without ``<|content_text|>``
+    (e.g., truncated mid-thought), never scrape draft JSON snippets out of the thinking trace.
+    """
+    reasoning, visible = split_inkling_response(response)
+    if "<|content_thinking|>" in response and not visible.strip():
+        return None
     files = _decode_json_candidates(visible)
     if files is not None:
         return files
+    if reasoning:
+        return None
     return _decode_json_candidates(response)
 
 
