@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "model_id": "thinkingmachines/Inkling-2-Mini",
+  "gpu": "NVIDIA H200",
+  "load_s": 37.72,
+  "load_mem_gib": 50.9,
+  "train_s": 21.7,
+  "train_peak_gib": 50.9,
+  "total_s": 121.72,
+  "adapter_counts": {
+    "default_modules": 120,
+    "default_params": 7716864,
+    "forget_attn_modules": 60,
+    "forget_gate_modules": 144,
+    "forget_params": 11083776,
+    "attn_nonzero_grads": 120,
+    "gate_nonzero_grads": 144
+  },
+  "offline_grpo": {
+    "global_step": 5,
+    "losses": [
+      -0.18521413207054138,
+      -0.18431401252746582,
+      -0.14758963882923126,
+      -0.17778834700584412,
+      0.1695612072944641
+    ],
+    "positive_logps_mean": [
+      -1.878808856010437,
+      -1.7854655981063843,
+      -2.3694987297058105,
+      -1.8913770914077759
+    ]
+  },
+  "logits_divergence": {
+    "rf_vs_r_max_abs": 0.7741532325744629,
+    "r_vs_base_max_abs": 0.8018779754638672,
+    "rf_vs_base_max_abs": 0.7618227005004883
+  },
+  "delete_forget_leftover_keys": 0,
+  "generation_benchmarks": {
+    "0.9": {
+      "used_effort_kwarg": true,
+      "batch_size": 4,
+      "new_tokens": 512,
+      "elapsed_s": 28.9,
+      "tok_per_s": 17.72,
+      "sample_preview": "<|message_model|><|content_thinking|>We need solve Countdown numbers [4,7,9,12], target 23. Need give valid Python expression. Need think carefully. We can use each number exactly once? Countdown typi"
+    },
+    "0.0": {
+      "used_effort_kwarg": true,
+      "batch_size": 4,
+      "new_tokens": 512,
+      "elapsed_s": 28.7,
+      "tok_per_s": 17.84,
+      "sample_preview": "<|message_model|><|content_thinking|>We need answer user asks solve Countdown: numbers=[4,7,9,12], target=23. Give valid Python expression.\n\nNeed find expression using each number? Countdown typically"
+    }
+  }
+}

@@ -94,13 +94,21 @@ def check_architecture_boundaries() -> None:
 
     modal_dir = loopgraft_dir / "modal_jobs"
     missing_timeout = []
+    unsafe_parents = []
     if modal_dir.exists():
         for py_file in modal_dir.glob("*.py"):
             text = py_file.read_text(encoding="utf-8")
             if ("@app.function" in text or "@app.cls" in text) and "timeout=" not in text:
                 missing_timeout.append(str(py_file.relative_to(REPO_ROOT)))
+            if re.search(r"Path\(__file__\)\.resolve\(\)\.parents\[2\]", text) and "len(" not in text:
+                unsafe_parents.append(str(py_file.relative_to(REPO_ROOT)))
     if missing_timeout:
         fail(f"Modal GPU jobs missing mandatory `timeout=` spend guardrail: {missing_timeout}")
+    if unsafe_parents:
+        fail(
+            f"Modal GPU jobs use unguarded Path(__file__).resolve().parents[2] "
+            f"(crashes inside Modal /root/<file>.py): {unsafe_parents}"
+        )
 
     print("PASS [boundaries]: Module boundaries clean (envs ⊥ graft ⊥ eval) and Modal timeouts verified.")
 
