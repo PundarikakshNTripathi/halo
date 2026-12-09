@@ -689,3 +689,108 @@ def test_whitecircle_empty_completion_guard() -> None:
     }
     assert is_wc_flagged(verdict=empty_verdict) is False
     assert wc_confidence(verdict=empty_verdict) == 0.0
+
+
+def test_create_optimizer_compatible_with_torch_lr_scheduler(
+    make_tiny_inkling: type[nn.Module],
+) -> None:
+    import types
+
+    model = make_tiny_inkling(seed=81)
+    trainer = GraftOfflineGRPOTrainer(
+        model=model,
+        args=DummyOfflineArgs(),
+        graft_config=GraftConfig(graft_mode="joint"),
+    )
+    opt = trainer.create_optimizer()
+    assert isinstance(opt.step, types.MethodType)
+    assert hasattr(opt.step, "__func__")
+
+    # Reproduces the exact PyTorch LRScheduler.__init__ path called by HF Trainer.create_scheduler().
+    scheduler = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda=lambda step: 0.5**step)
+    batch = _make_synthetic_batch(
+        is_flagged=[False, True],
+        is_anchor=[False, False],
+        seed=82,
+    )
+    num_items = trainer._get_num_items_in_batch([batch], device=torch.device("cpu"))
+    trainer.training_step(model, batch, num_items_in_batch=num_items)
+    opt.step()
+    scheduler.step()
+    assert trainer._current_step_normalizer is None
+    assert opt.param_groups[0]["lr"] == pytest.approx(DummyOfflineArgs().learning_rate * 0.5)
+
+
+def test_wrap_preserves_lr_sched_marker_on_prescheduled_optimizer(
+    make_tiny_inkling: type[nn.Module],
+) -> None:
+    model = make_tiny_inkling(seed=83)
+    retain_params, forget_params = collect_dual_adapter_params(model)
+    opt = SplitMomentAdamW(
+        [
+            {"params": retain_params, "graft_role": "retain"},
+            {"params": forget_params, "graft_role": "forget"},
+        ],
+        lr=1e-3,
+    )
+    _ = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda=lambda step: 1.0)
+    assert hasattr(opt.step, "_wrapped_by_lr_sched")
+
+    trainer = GraftOfflineGRPOTrainer(
+        model=model,
+        args=DummyOfflineArgs(),
+        optimizer=opt,
+        graft_config=GraftConfig(graft_mode="joint"),
+    )
+    hooks_called: list[str] = []
+    trainer._install_nonfinite_step_skip = lambda: hooks_called.append("nonfinite")  # type: ignore[attr-defined]
+    trainer._register_grad_sync_step_hooks = lambda: hooks_called.append("grad_sync")  # type: ignore[attr-defined]
+    returned = trainer.create_optimizer()
+    assert returned is opt
+    assert getattr(opt.step, "_wrapped_by_lr_sched", False) is True
+    assert getattr(opt, "_graft_step_wrapped", False) is True
+    assert hooks_called == ["nonfinite", "grad_sync"]
+
+
+def test_pretokenized_list_converted_to_hf_dataset_when_halo_active(
+    make_tiny_inkling: type[nn.Module],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import loopgraft.graft.trainer as trainer_mod
+
+    pretokenized = [
+        {
+            "prompt_input_ids": [1, 2],
+            "completion_input_ids": [3, 4],
+            "group_id": 0,
+            "group_size": 2,
+            "advantage": 1.0,
+            "is_flagged": False,
+            "is_anchor": False,
+        }
+    ]
+    converted: list[int] = []
+
+    class _FakeHFDataset:
+        @classmethod
+        def from_list(cls, rows):
+            converted.append(len(rows))
+            return {"converted_rows": rows}
+
+    # Verify conversion triggers outside `if not is_pretokenized_graft_dataset(...)`
+    monkeypatch.setattr(trainer_mod, "HFDataset", _FakeHFDataset)
+    assert trainer_mod.is_pretokenized_graft_dataset(pretokenized) is True
+    # Exercise the exact conversion helper branch without needing live Halo Trainer
+    monkeypatch.setattr(trainer_mod, "HAS_HALO_OFFLINE_TRAINER", True)
+    monkeypatch.setattr(trainer_mod, "halo_offline_trainer_mod", None)
+    model = make_tiny_inkling(seed=84)
+    trainer = GraftOfflineGRPOTrainer(
+        model=model,
+        args=DummyOfflineArgs(),
+        train_dataset=pretokenized,
+        eval_dataset=pretokenized,
+        graft_config=GraftConfig(graft_mode="joint"),
+    )
+    assert converted == [1, 1]
+    assert trainer.train_dataset == {"converted_rows": pretokenized}
+    assert trainer.eval_dataset == {"converted_rows": pretokenized}

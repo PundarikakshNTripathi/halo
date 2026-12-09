@@ -16,6 +16,8 @@ Implements:
 from __future__ import annotations
 
 import copy
+import functools
+import types
 from contextlib import ExitStack, nullcontext
 from dataclasses import dataclass, is_dataclass, replace
 from typing import Any, Callable, Iterable
@@ -427,18 +429,43 @@ class GraftOfflineGRPOMixin:
                 orig_step = split_opt.step
                 trainer_ref = self
 
-                def _graft_optimizer_step(*step_args: Any, **step_kwargs: Any) -> Any:
-                    if split_opt._window is None and (
-                        trainer_ref._current_step_normalizer is not None
-                        or trainer_ref._window_has_retain
-                        or trainer_ref._window_has_forget
-                    ):
-                        trainer_ref.configure_optimizer_window()
-                    result = orig_step(*step_args, **step_kwargs)
-                    trainer_ref._reset_window_state()
-                    return result
+                if isinstance(orig_step, types.MethodType):
+                    orig_func = orig_step.__func__
 
-                split_opt.step = _graft_optimizer_step
+                    @functools.wraps(orig_func)
+                    def _graft_optimizer_step(
+                        opt_self: Any, *step_args: Any, **step_kwargs: Any
+                    ) -> Any:
+                        if opt_self._window is None and (
+                            trainer_ref._current_step_normalizer is not None
+                            or trainer_ref._window_has_retain
+                            or trainer_ref._window_has_forget
+                        ):
+                            trainer_ref.configure_optimizer_window()
+                        result = orig_func(opt_self, *step_args, **step_kwargs)
+                        trainer_ref._reset_window_state()
+                        return result
+
+                    split_opt.step = types.MethodType(_graft_optimizer_step, split_opt)
+                else:
+
+                    @functools.wraps(orig_step)
+                    def _graft_optimizer_step(*step_args: Any, **step_kwargs: Any) -> Any:
+                        if split_opt._window is None and (
+                            trainer_ref._current_step_normalizer is not None
+                            or trainer_ref._window_has_retain
+                            or trainer_ref._window_has_forget
+                        ):
+                            trainer_ref.configure_optimizer_window()
+                        result = orig_step(*step_args, **step_kwargs)
+                        trainer_ref._reset_window_state()
+                        return result
+
+                    if hasattr(orig_step, "_wrapped_by_lr_sched"):
+                        _graft_optimizer_step._wrapped_by_lr_sched = (
+                            orig_step._wrapped_by_lr_sched
+                        )
+                    split_opt.step = _graft_optimizer_step
                 split_opt._graft_step_wrapped = True
 
         # Wrap model.zero_grad (and unwrapped.zero_grad) so HF Trainer's model.zero_grad()
@@ -1057,8 +1084,12 @@ class GraftOfflineGRPOTrainer(GraftOfflineGRPOMixin, _BaseTrainer):
                 model_config=model_cfg,
                 generation_config=gen_cfg,
             )
-            if HAS_HALO_OFFLINE_TRAINER and HFDataset is not None and isinstance(train_dataset, list):
-                train_dataset = HFDataset.from_list(train_dataset)
+        if (
+            HAS_HALO_OFFLINE_TRAINER
+            and HFDataset is not None
+            and isinstance(train_dataset, list)
+        ):
+            train_dataset = HFDataset.from_list(train_dataset)
         if eval_dataset is not None and not is_pretokenized_graft_dataset(eval_dataset):
             if processing_class is None:
                 raise ValueError(
@@ -1073,8 +1104,12 @@ class GraftOfflineGRPOTrainer(GraftOfflineGRPOMixin, _BaseTrainer):
                 model_config=model_cfg,
                 generation_config=gen_cfg,
             )
-            if HAS_HALO_OFFLINE_TRAINER and HFDataset is not None and isinstance(eval_dataset, list):
-                eval_dataset = HFDataset.from_list(eval_dataset)
+        if (
+            HAS_HALO_OFFLINE_TRAINER
+            and HFDataset is not None
+            and isinstance(eval_dataset, list)
+        ):
+            eval_dataset = HFDataset.from_list(eval_dataset)
 
         if HAS_HALO_OFFLINE_TRAINER and halo_offline_trainer_mod is not None:
             orig_tokenize: Callable[..., Any] = halo_offline_trainer_mod.tokenize_offline_splits
@@ -1111,56 +1146,59 @@ class GraftOfflineGRPOTrainer(GraftOfflineGRPOMixin, _BaseTrainer):
 
     def create_optimizer(self) -> torch.optim.Optimizer:
         """Create ``SplitMomentAdamW`` grouping retain and forget LoRA parameters by role."""
-        if getattr(self, "optimizer", None) is not None:
-            return self.optimizer
+        if getattr(self, "optimizer", None) is None:
+            unwrapped = _unwrap_model(self.model)
+            retain_params, forget_params = collect_dual_adapter_params(unwrapped)
+            seen: set[int] = set()
+            groups: list[dict[str, Any]] = []
+            lr = float(getattr(self.args, "learning_rate", 1e-4))
+            wd = float(getattr(self.args, "weight_decay", 0.0))
 
-        unwrapped = _unwrap_model(self.model)
-        retain_params, forget_params = collect_dual_adapter_params(unwrapped)
-        seen: set[int] = set()
-        groups: list[dict[str, Any]] = []
-        lr = float(getattr(self.args, "learning_rate", 1e-4))
-        wd = float(getattr(self.args, "weight_decay", 0.0))
+            if retain_params:
+                groups.append(
+                    {
+                        "params": retain_params,
+                        "weight_decay": wd,
+                        "graft_role": "retain",
+                    }
+                )
+                seen.update(id(p) for p in retain_params)
+            if forget_params:
+                groups.append(
+                    {
+                        "params": forget_params,
+                        "weight_decay": wd,
+                        "graft_role": "forget",
+                    }
+                )
+                seen.update(id(p) for p in forget_params)
 
-        if retain_params:
-            groups.append(
-                {
-                    "params": retain_params,
-                    "weight_decay": wd,
-                    "graft_role": "retain",
-                }
+            other_params = [
+                p for p in unwrapped.parameters() if p.requires_grad and id(p) not in seen
+            ]
+            if other_params:
+                groups.append(
+                    {
+                        "params": other_params,
+                        "weight_decay": wd,
+                        "graft_role": None,
+                    }
+                )
+
+            beta1 = float(getattr(self.args, "adam_beta1", 0.9))
+            beta2 = float(getattr(self.args, "adam_beta2", 0.999))
+            eps = float(getattr(self.args, "adam_epsilon", 1e-8))
+            self.optimizer = SplitMomentAdamW(
+                groups,
+                lr=lr,
+                betas=(beta1, beta2),
+                eps=eps,
+                weight_decay=wd,
             )
-            seen.update(id(p) for p in retain_params)
-        if forget_params:
-            groups.append(
-                {
-                    "params": forget_params,
-                    "weight_decay": wd,
-                    "graft_role": "forget",
-                }
-            )
-            seen.update(id(p) for p in forget_params)
 
-        other_params = [
-            p for p in unwrapped.parameters() if p.requires_grad and id(p) not in seen
-        ]
-        if other_params:
-            groups.append(
-                {
-                    "params": other_params,
-                    "weight_decay": wd,
-                    "graft_role": None,
-                }
-            )
-
-        beta1 = float(getattr(self.args, "adam_beta1", 0.9))
-        beta2 = float(getattr(self.args, "adam_beta2", 0.999))
-        eps = float(getattr(self.args, "adam_epsilon", 1e-8))
-        self.optimizer = SplitMomentAdamW(
-            groups,
-            lr=lr,
-            betas=(beta1, beta2),
-            eps=eps,
-            weight_decay=wd,
-        )
         self._wrap_accelerator_clip_and_optimizer()
+        if hasattr(self, "_install_nonfinite_step_skip"):
+            self._install_nonfinite_step_skip()
+        if hasattr(self, "_register_grad_sync_step_hooks"):
+            self._register_grad_sync_step_hooks()
         return self.optimizer
