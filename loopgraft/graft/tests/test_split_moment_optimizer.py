@@ -285,3 +285,27 @@ def test_w_max_clamp_and_gate_policies() -> None:
     opt_gate.step()
     assert opt_gate.last_step_diagnostics["gate_skipped"] is True
     assert torch.equal(p_gate, torch.tensor([1.0, 1.0]))
+
+
+def test_split_moment_load_state_dict_preserves_fp32_moments_on_bf16() -> None:
+    p = nn.Parameter(torch.randn(4, 4, dtype=torch.bfloat16))
+    opt1 = SplitMomentAdamW([{"params": [p], "graft_role": "retain"}], lr=1e-4)
+    p.grad = torch.randn_like(p)
+    p._pre_routing_grad = torch.randn_like(p)
+    opt1.set_window({"retain": 1.0}, {"retain": True})
+    opt1.step()
+
+    sd = copy.deepcopy(opt1.state_dict())
+    opt2 = SplitMomentAdamW([{"params": [p], "graft_role": "retain"}], lr=1e-4)
+    opt2.load_state_dict(sd)
+
+    st = next(iter(opt2.state.values()))
+    assert st["step"].dtype == torch.float32
+    assert st["exp_avg"].dtype == torch.float32
+    assert st["exp_avg_sq"].dtype == torch.float32
+
+    p.grad = torch.randn_like(p)
+    p._pre_routing_grad = torch.randn_like(p)
+    opt2.set_window({"retain": 1.0}, {"retain": True})
+    opt2.step()
+    assert float(next(iter(opt2.state.values()))["step"].item()) == 2.0

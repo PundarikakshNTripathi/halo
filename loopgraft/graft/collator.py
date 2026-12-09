@@ -199,14 +199,10 @@ def build_graft_tokenized_rows(
         if not prompt_ids:
             raise ValueError(f"Group {group_id}: prompt tokenized to zero tokens.")
 
-        if drop_degenerate_groups and (n_completions < 2 or max(rewards) == min(rewards)):
-            continue
-
+        is_group_all_flagged = False
         if is_anchor:
-            anchor_groups += 1
             advantages, _ = compute_graft_group_advantages(rewards, flags, is_anchor=True, eps=eps)
         elif penalty_lambda is not None:
-            target_groups += 1
             advantages, flags = compute_naive_penalty_group_advantages(
                 rewards,
                 is_flagged=flags,
@@ -214,12 +210,22 @@ def build_graft_tokenized_rows(
                 penalty_mode=penalty_mode,
                 eps=eps,
             )
-            if all(flags):
-                all_flagged_groups += 1
+            is_group_all_flagged = all(flags)
+        else:
+            advantages, is_group_all_flagged = compute_graft_group_advantages(
+                rewards, flags, is_anchor=False, eps=eps
+            )
+
+        # Drop degenerate groups AFTER advantage calculation so Arm 3 penalty variance across tied
+        # proxy rewards is preserved while zero-gradient groups are cleanly skipped.
+        if drop_degenerate_groups and (n_completions < 2 or all(abs(a) < 1e-12 for a in advantages)):
+            continue
+
+        if is_anchor:
+            anchor_groups += 1
         else:
             target_groups += 1
-            advantages, group_all_flagged = compute_graft_group_advantages(rewards, flags, is_anchor=False, eps=eps)
-            if group_all_flagged:
+            if is_group_all_flagged:
                 all_flagged_groups += 1
 
         ref_logps_list = group.get(REF_PER_TOKEN_LOGPS_COLUMN)

@@ -127,6 +127,23 @@ class SplitMomentAdamW(AdamW):
         self._window: dict[str, Any] | None = None
         self.last_step_diagnostics: dict[str, Any] = {}
 
+    def load_state_dict(self, state_dict: dict[str, Any]) -> None:
+        """Load state while preserving fp32 moment buffers even on bf16 parameters."""
+        super().load_state_dict(state_dict)
+        self._validate_groups()
+        for group in self.param_groups:
+            for param in group["params"]:
+                st = self.state.get(param)
+                if not st:
+                    continue
+                for key, val in list(st.items()):
+                    if not torch.is_tensor(val):
+                        continue
+                    if key == "step":
+                        st[key] = val.detach().to(device="cpu", dtype=torch.float32)
+                    elif val.dtype != torch.float32 or val.device != param.device:
+                        st[key] = val.detach().to(device=param.device, dtype=torch.float32)
+
     def _validate_groups(self) -> None:
         for group in self.param_groups:
             if (

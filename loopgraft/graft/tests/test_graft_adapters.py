@@ -16,7 +16,9 @@ from loopgraft.graft.adapters import (
     activate_both_adapters,
     activate_forget_only,
     activate_retain_only,
+    build_combined_attn_lora_state,
     collect_dual_adapter_params,
+    extract_message_gate_lora_factors,
     extract_peft_adapter_name,
     is_forget_param_name,
     is_retain_param_name,
@@ -203,3 +205,136 @@ def test_verify_no_forget_adapter_fails_loudly_on_leaked_key(
     layer6_q.scaling["forget"] = 1.0
     with pytest.raises(RuntimeError, match="scaling"):
         verify_no_forget_adapter(model)
+
+
+def test_combined_attn_lora_state_and_message_gate_factors_match_dual_forward(
+    make_tiny_inkling: type[nn.Module],
+) -> None:
+    model = make_tiny_inkling(seed=19)
+    # Match DualLoRALinear's internal scaling=1.0 for exact forward equivalence check.
+    model.peft_config["default"].lora_alpha = 4
+    model.peft_config["forget"].lora_alpha = 4
+
+    combined, rank, scaling = build_combined_attn_lora_state(model)
+    assert rank == 8
+    assert scaling == 1.0
+    # Layer 5 (outside loop) has zero-padded forget half; layer 6 (inside loop) stacks default+forget.
+    l5_a = combined["base_model.model.model.language_model.layers.5.self_attn.q_proj.linear.lora_A.weight"]
+    l5_b = combined["base_model.model.model.language_model.layers.5.self_attn.q_proj.linear.lora_B.weight"]
+    assert l5_a.shape[0] == 8 and torch.all(l5_a[4:] == 0.0) and torch.all(l5_b[:, 4:] == 0.0)
+    assert not any("_message_gate." in k for k in combined)
+
+    factors = extract_message_gate_lora_factors(model)
+    assert len(factors) == 12
+    assert {(f[0], f[1], f[2]) for f in factors} == {
+        (6, s_idx, kind) for s_idx in range(4) for kind in ("down", "gain", "forget")
+    }
+
+    # Build a single-adapter model whose attention uses stacked rank-8 weights and message gates are merged.
+    single = make_tiny_inkling(seed=19)
+    safe_delete_forget_adapter(single)
+    single.peft_config["default"].r = 8
+    single.peft_config["default"].lora_alpha = 8
+    for name, mod in single.named_modules():
+        if hasattr(mod, "lora_A") and "default" in mod.lora_A:
+            a_key = f"{name}.lora_A.weight"
+            b_key = f"{name}.lora_B.weight"
+            if a_key in combined:
+                mod.lora_A["default"] = nn.Parameter(combined[a_key].clone())
+                mod.lora_B["default"] = nn.Parameter(combined[b_key].clone())
+
+    stream_idx_to_prefix = {0: "q_message_gate", 1: "k_message_gate", 2: "v_message_gate", 3: "mlp_message_gate"}
+    kind_to_proj = {"down": "down_proj", "gain": "message_gate_proj", "forget": "forget_gate_proj"}
+    with torch.no_grad():
+        for layer_idx, stream_idx, kind, a_cpu, b_cpu, scale in factors:
+            layer_mod = single.base_model.model.model.language_model.layers[str(layer_idx)]
+            proj_mod = getattr(getattr(layer_mod, stream_idx_to_prefix[stream_idx]), kind_to_proj[kind])
+            delta = scale * (b_cpu.float() @ a_cpu.float())
+            proj_mod.base_layer.weight.add_(delta.to(proj_mod.base_layer.weight.dtype))
+
+    tokens = torch.tensor([[1, 2, 3, 4]], dtype=torch.long)
+    activate_both_adapters(model)
+    with torch.no_grad():
+        dual_logits = model(tokens)
+        single_logits = single(tokens)
+    torch.testing.assert_close(single_logits, dual_logits, atol=1e-5, rtol=1e-5)
+
+
+def test_vllm_controller_helpers_are_picklable_and_preserve_view_aliases(tmp_path, monkeypatch) -> None:
+    import pickle
+
+    from loopgraft.graft import vllm_controllers as vc
+
+    # Confirm stdlib pickle works (required for vLLM EngineCore IPC when VLLM_ALLOW_INSECURE_SERIALIZATION=1).
+    for fn in (vc.init_loop_controllers, vc.apply_controller_factors, vc.restore_base_controllers):
+        assert pickle.loads(pickle.dumps(fn)) is fn
+
+    class _FakeCtrl(nn.Module):
+        def __init__(self, down: torch.Tensor, gain: torch.Tensor, forget: torch.Tensor) -> None:
+            super().__init__()
+            self.down_weight = nn.Parameter(down, requires_grad=False)
+            self.gain_weight = nn.Parameter(gain, requires_grad=False)
+            self.forget_weight = nn.Parameter(forget, requires_grad=False)
+
+    class _FakeLoopLayer(nn.Module):
+        def __init__(self, width: int = 8, rank: int = 4) -> None:
+            super().__init__()
+            self.register_buffer("controller_down", torch.zeros(4, rank, 2 * width, dtype=torch.bfloat16))
+            self.register_buffer("controller_gain_forget", torch.zeros(4, 2 * width, rank, dtype=torch.bfloat16))
+            self.controllers = nn.ModuleDict(
+                {
+                    s: _FakeCtrl(
+                        self.controller_down[i],
+                        self.controller_gain_forget[i, :width],
+                        self.controller_gain_forget[i, width:],
+                    )
+                    for i, s in enumerate(("attn", "k", "v", "mlp"))
+                }
+            )
+
+    class _FakeInner(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.layers = nn.ModuleList(
+                [nn.Identity() for _ in range(6)]
+                + [_FakeLoopLayer() for _ in range(12)]
+                + [nn.Identity() for _ in range(6)]
+            )
+
+    class _FakeVllmModel(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.model = _FakeInner()
+
+    vllm_model = _FakeVllmModel()
+    loop_layers = vc.init_loop_controllers(vllm_model)
+    assert loop_layers == list(range(6, 18))
+
+    factors_file = tmp_path / "ctrl_factors.pt"
+    monkeypatch.setattr(vc, "CTRL_FACTORS_PATH", str(factors_file))
+    a_down = torch.ones(2, 16, dtype=torch.bfloat16)
+    b_down = torch.ones(4, 2, dtype=torch.bfloat16)
+    a_gain = torch.ones(2, 4, dtype=torch.bfloat16)
+    b_gain = torch.full((8, 2), 0.5, dtype=torch.bfloat16)
+    a_fgt = torch.ones(2, 4, dtype=torch.bfloat16)
+    b_fgt = torch.full((8, 2), -0.25, dtype=torch.bfloat16)
+    torch.save(
+        [
+            (6, 0, "down", a_down, b_down, 2.0),
+            (6, 0, "gain", a_gain, b_gain, 2.0),
+            (6, 0, "forget", a_fgt, b_fgt, 2.0),
+        ],
+        factors_file,
+    )
+
+    stats = vc.apply_controller_factors(vllm_model)
+    assert stats["applied"] == 3
+    layer6 = vllm_model.model.layers[6]
+    assert float(layer6.controllers["attn"].down_weight[0, 0].item()) == 4.0
+    assert float(layer6.controllers["attn"].gain_weight[0, 0].item()) == 2.0
+    assert float(layer6.controllers["attn"].forget_weight[0, 0].item()) == -1.0
+
+    vc.restore_base_controllers(vllm_model)
+    assert float(layer6.controllers["attn"].down_weight.abs().max().item()) == 0.0
+    assert float(layer6.controllers["attn"].gain_weight.abs().max().item()) == 0.0
+    assert float(layer6.controllers["attn"].forget_weight.abs().max().item()) == 0.0

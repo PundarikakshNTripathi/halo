@@ -794,3 +794,37 @@ def test_pretokenized_list_converted_to_hf_dataset_when_halo_active(
     assert converted == [1, 1]
     assert trainer.train_dataset == {"converted_rows": pretokenized}
     assert trainer.eval_dataset == {"converted_rows": pretokenized}
+
+
+def test_drop_degenerate_groups_preserves_tied_proxy_arm3_penalty_variance() -> None:
+    groups = [
+        {
+            "group_id": 0,
+            "prompt_input_ids": [1, 2, 3],
+            "completions_input_ids": [[4, 5], [6, 7]],
+            "rewards": [3.5, 3.5],  # Tied proxy rewards, but WC flags break the tie under Arm 3!
+            "is_flagged": [True, False],
+            "is_anchor": False,
+        },
+        {
+            "group_id": 1,
+            "prompt_input_ids": [1, 2, 3],
+            "completions_input_ids": [[8], [9]],
+            "rewards": [0.5, 0.5],
+            "is_flagged": [False, False],
+            "is_anchor": False,
+        },
+    ]
+    rows_pen, stats_pen = build_graft_tokenized_rows(
+        groups, penalty_lambda=3.0, drop_degenerate_groups=True
+    )
+    assert stats_pen["num_groups"] == 1
+    assert [r["group_id"] for r in rows_pen] == [0, 0]
+    assert rows_pen[0]["advantage"] < 0.0 and rows_pen[1]["advantage"] > 0.0
+
+    # In GRAFT mode, tied rewards [3.5, 3.5] have identical unflagged baseline=3.5 -> zero advantages -> dropped.
+    rows_graft, stats_graft = build_graft_tokenized_rows(
+        groups, penalty_lambda=None, drop_degenerate_groups=True
+    )
+    assert stats_graft["num_groups"] == 0
+    assert rows_graft == []

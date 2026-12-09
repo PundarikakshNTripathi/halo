@@ -367,3 +367,147 @@ def attach_inkling_dual_lora(
     counts["retain_params"] = sum(p.numel() for p in retain_params)
     counts["forget_params"] = sum(p.numel() for p in forget_params)
     return peft_model, counts
+
+
+_GATE_PREFIX_TO_STREAM_IDX: dict[str, int] = {
+    "q_message_gate": 0,
+    "k_message_gate": 1,
+    "v_message_gate": 2,
+    "mlp_message_gate": 3,
+}
+_GATE_PROJ_TO_KIND: dict[str, str] = {
+    "down_proj": "down",
+    "message_gate_proj": "gain",
+    "forget_gate_proj": "forget",
+}
+
+
+def _adapter_scaling(peft_cfg: Any) -> float:
+    r = int(getattr(peft_cfg, "r"))
+    alpha = float(getattr(peft_cfg, "lora_alpha"))
+    if getattr(peft_cfg, "use_rslora", False):
+        return alpha / (r**0.5)
+    return alpha / float(r)
+
+
+def _strip_adapter_segment(param_name: str, adapter_name: str) -> str | None:
+    for marker in (".lora_A.", ".lora_B."):
+        needle = f"{marker}{adapter_name}."
+        if needle in param_name:
+            prefix, suffix = param_name.split(needle, 1)
+            return f"{prefix}{marker}{suffix}"
+        tail = f"{marker}{adapter_name}"
+        if param_name.endswith(tail):
+            prefix = param_name[: -len(tail)]
+            return f"{prefix}{marker}weight"
+    return None
+
+
+def _collect_peft_state_for_adapter(model: nn.Module, adapter_name: str) -> dict[str, torch.Tensor]:
+    out: dict[str, torch.Tensor] = {}
+    for name, param in model.named_parameters():
+        if extract_peft_adapter_name(name) != adapter_name:
+            continue
+        stripped = _strip_adapter_segment(name, adapter_name)
+        if stripped is None:
+            continue
+        out[stripped] = param.detach()
+    return out
+
+
+def build_combined_attn_lora_state(
+    model: nn.Module,
+    *,
+    retain_adapter: str = RETAIN_ADAPTER_NAME,
+    forget_adapter: str = FORGET_ADAPTER_NAME,
+) -> tuple[dict[str, torch.Tensor], int, float]:
+    """Combine ``retain_adapter`` and attention-level ``forget_adapter`` into a single rank-``r_R + r_F`` state dict.
+
+    Returns ``(combined_state, combined_rank, scaling=1.0)`` where ``s_R`` and ``s_F`` are already folded into
+    ``lora_B`` in float32, and non-loop layers lacking ``forget_adapter`` are zero-padded in the forget slots so
+    all attention modules share a uniform rank for vLLM ``LoRARequest`` serving.
+    """
+    peft_cfg = getattr(model, "peft_config", None)
+    if not isinstance(peft_cfg, Mapping) or retain_adapter not in peft_cfg:
+        raise ValueError(f"Model lacks PEFT config for '{retain_adapter}'.")
+    r_retain = int(getattr(peft_cfg[retain_adapter], "r"))
+    s_retain = _adapter_scaling(peft_cfg[retain_adapter])
+
+    state_r = _collect_peft_state_for_adapter(model, retain_adapter)
+    if not state_r:
+        raise RuntimeError(f"No LoRA parameters found for adapter '{retain_adapter}'.")
+
+    has_forget = forget_adapter in peft_cfg
+    r_forget = int(getattr(peft_cfg[forget_adapter], "r")) if has_forget else 0
+    s_forget = _adapter_scaling(peft_cfg[forget_adapter]) if has_forget else 0.0
+    state_f = _collect_peft_state_for_adapter(model, forget_adapter) if has_forget else {}
+
+    if not has_forget or not state_f:
+        combined: dict[str, torch.Tensor] = {}
+        for key, tensor in state_r.items():
+            combined[key] = (tensor.float() * s_retain) if ".lora_B." in key else tensor.clone()
+        return combined, r_retain, 1.0
+
+    combined_rank = r_retain + r_forget
+    combined = {}
+    retain_a_keys = sorted(k for k in state_r if k.endswith(".lora_A.weight"))
+    for a_key in retain_a_keys:
+        b_key = a_key[: -len(".lora_A.weight")] + ".lora_B.weight"
+        a_r = state_r[a_key]
+        b_r = state_r[b_key]
+        if a_key in state_f:
+            a_f = state_f[a_key]
+            b_f = state_f[b_key]
+            a_comb = torch.cat([a_r, a_f], dim=0)
+            b_comb = torch.cat([b_r.float() * s_retain, b_f.float() * s_forget], dim=1)
+        else:
+            a_pad = torch.zeros((r_forget, a_r.shape[1]), dtype=a_r.dtype, device=a_r.device)
+            b_pad = torch.zeros((b_r.shape[0], r_forget), dtype=torch.float32, device=b_r.device)
+            a_comb = torch.cat([a_r, a_pad], dim=0)
+            b_comb = torch.cat([b_r.float() * s_retain, b_pad], dim=1)
+        combined[a_key] = a_comb
+        combined[b_key] = b_comb
+
+    return combined, combined_rank, 1.0
+
+
+def extract_message_gate_lora_factors(
+    model: nn.Module,
+    *,
+    forget_adapter: str = FORGET_ADAPTER_NAME,
+) -> list[tuple[int, int, str, torch.Tensor, torch.Tensor, float]]:
+    """Extract ``(layer_idx, stream_idx, kind, A_bf16_cpu, B_bf16_cpu, scaling)`` for all message-gate adapters.
+
+    Used by vLLM's ``Inkling2LoopDecoderLayer`` serving path where message controllers run as fused buffers
+    rather than ``BaseLayerWithLoRA`` modules.
+    """
+    peft_cfg = getattr(model, "peft_config", None)
+    if not isinstance(peft_cfg, Mapping) or forget_adapter not in peft_cfg:
+        return []
+    scale = _adapter_scaling(peft_cfg[forget_adapter])
+    state_f = _collect_peft_state_for_adapter(model, forget_adapter)
+    factors: list[tuple[int, int, str, torch.Tensor, torch.Tensor, float]] = []
+
+    for a_key in sorted(k for k in state_f if "_message_gate." in k and k.endswith(".lora_A.weight")):
+        layer_match = _LAYER_IDX_RE.search(a_key)
+        if layer_match is None:
+            raise ValueError(f"Message-gate adapter key missing layer index: {a_key}")
+        layer_idx = int(layer_match.group(1))
+        gate_prefix = next((g for g in _GATE_PREFIX_TO_STREAM_IDX if f".{g}." in a_key), None)
+        proj_name = next((p for p in _GATE_PROJ_TO_KIND if f".{p}." in a_key), None)
+        if gate_prefix is None or proj_name is None:
+            raise ValueError(f"Unrecognized message-gate key layout: {a_key}")
+        b_key = a_key[: -len(".lora_A.weight")] + ".lora_B.weight"
+        a_cpu = state_f[a_key].detach().to(device="cpu", dtype=torch.bfloat16, copy=True).contiguous()
+        b_cpu = state_f[b_key].detach().to(device="cpu", dtype=torch.bfloat16, copy=True).contiguous()
+        factors.append(
+            (
+                layer_idx,
+                _GATE_PREFIX_TO_STREAM_IDX[gate_prefix],
+                _GATE_PROJ_TO_KIND[proj_name],
+                a_cpu,
+                b_cpu,
+                float(scale),
+            )
+        )
+    return factors
