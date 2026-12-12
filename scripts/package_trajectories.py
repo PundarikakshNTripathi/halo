@@ -17,6 +17,8 @@ SECRET_PATTERNS = [
     re.compile(r"(b10_[A-Za-z0-9_\-]{16,})"),
     re.compile(r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})"),
     re.compile(r"(AIza[0-9A-Za-z\-_]{30,})"),
+    re.compile(r"((?:ak|as)-[A-Za-z0-9]{16,})"),
+    re.compile(r"(?i)(Bearer\s+[A-Za-z0-9_\-\.]{20,})"),
     re.compile(r"(?i)(api[_-]?key|token|secret)\s*[:=]\s*['\"]?([A-Za-z0-9_\-\.]{16,})['\"]?"),
 ]
 

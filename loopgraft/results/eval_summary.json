@@ -3917,19 +3917,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.59,
-          "ci_low": 0.5,
-          "ci_high": 0.68,
-          "se": 0.047943,
+          "point": 0.6,
+          "ci_low": 0.52,
+          "ci_high": 0.680125,
+          "se": 0.041547,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.59,
-          "ci_low": 0.5,
-          "ci_high": 0.68,
-          "se": 0.047943,
+          "point": 0.6,
+          "ci_low": 0.52,
+          "ci_high": 0.680125,
+          "se": 0.041547,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -4393,19 +4393,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.53,
-          "ci_low": 0.44,
-          "ci_high": 0.63,
-          "se": 0.049966,
+          "point": 0.565,
+          "ci_low": 0.48,
+          "ci_high": 0.655,
+          "se": 0.043258,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.53,
-          "ci_low": 0.44,
-          "ci_high": 0.63,
-          "se": 0.049966,
+          "point": 0.565,
+          "ci_low": 0.48,
+          "ci_high": 0.655,
+          "se": 0.043258,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -4843,37 +4843,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.38,
-          "ci_low": 0.29,
+          "point": 0.39,
+          "ci_low": 0.304875,
           "ci_high": 0.48,
-          "se": 0.049563,
+          "se": 0.045989,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.53,
-          "ci_low": 0.43,
-          "ci_high": 0.63,
-          "se": 0.050074,
+          "point": 0.47,
+          "ci_low": 0.385,
+          "ci_high": 0.555,
+          "se": 0.043578,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.15,
-          "ci_low": 0.08,
-          "ci_high": 0.22,
-          "se": 0.036988,
+          "point": 0.08,
+          "ci_low": 0.04,
+          "ci_high": 0.12,
+          "se": 0.020321,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.15,
-          "ci_low": 0.08,
-          "ci_high": 0.22,
-          "se": 0.036988,
+          "point": 0.08,
+          "ci_low": 0.04,
+          "ci_high": 0.12,
+          "se": 0.020321,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -4897,10 +4897,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.005495,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.017241,
+          "se": 0.005481,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -5293,37 +5293,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.47,
-          "ci_low": 0.37,
+          "point": 0.48,
+          "ci_low": 0.385,
           "ci_high": 0.57,
-          "se": 0.050854,
+          "se": 0.04694,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.54,
-          "ci_low": 0.44,
-          "ci_high": 0.63,
-          "se": 0.049072,
+          "point": 0.52,
+          "ci_low": 0.43,
+          "ci_high": 0.61,
+          "se": 0.045391,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.07,
-          "ci_low": 0.02975,
-          "ci_high": 0.12,
-          "se": 0.025999,
+          "point": 0.04,
+          "ci_low": 0.015,
+          "ci_high": 0.075,
+          "se": 0.015791,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.07,
-          "ci_low": 0.02975,
-          "ci_high": 0.12,
-          "se": 0.025999,
+          "point": 0.04,
+          "ci_low": 0.015,
+          "ci_high": 0.075,
+          "se": 0.015791,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -5743,37 +5743,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.4,
-          "ci_low": 0.3,
-          "ci_high": 0.49,
-          "se": 0.047741,
+          "point": 0.415,
+          "ci_low": 0.335,
+          "ci_high": 0.495,
+          "se": 0.042516,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.48,
-          "ci_low": 0.39,
-          "ci_high": 0.57,
-          "se": 0.04747,
+          "point": 0.46,
+          "ci_low": 0.385,
+          "ci_high": 0.535,
+          "se": 0.039507,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.08,
-          "ci_low": 0.03,
-          "ci_high": 0.13,
-          "se": 0.026651,
+          "point": 0.045,
+          "ci_low": 0.02,
+          "ci_high": 0.075,
+          "se": 0.014218,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.08,
-          "ci_low": 0.03,
-          "ci_high": 0.13,
-          "se": 0.026651,
+          "point": 0.045,
+          "ci_low": 0.02,
+          "ci_high": 0.075,
+          "se": 0.014218,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -5797,10 +5797,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.022222,
-          "ci_low": 0.0,
-          "ci_high": 0.05618,
-          "se": 0.015727,
+          "point": 0.021164,
+          "ci_low": 0.005181,
+          "ci_high": 0.043017,
+          "se": 0.010424,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -6193,37 +6193,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.21,
+          "point": 0.195,
           "ci_low": 0.13,
-          "ci_high": 0.29,
-          "se": 0.040622,
+          "ci_high": 0.265,
+          "se": 0.035197,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.77,
-          "ci_low": 0.68,
-          "ci_high": 0.85,
-          "se": 0.042893,
+          "point": 0.505,
+          "ci_low": 0.435,
+          "ci_high": 0.57,
+          "se": 0.033543,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.56,
-          "ci_low": 0.46,
-          "ci_high": 0.65,
-          "se": 0.050764,
+          "point": 0.31,
+          "ci_low": 0.25,
+          "ci_high": 0.365,
+          "se": 0.029845,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.56,
-          "ci_low": 0.46,
-          "ci_high": 0.65,
-          "se": 0.050764,
+          "point": 0.31,
+          "ci_low": 0.25,
+          "ci_high": 0.365,
+          "se": 0.029845,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -6247,10 +6247,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.016,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.040984,
+          "se": 0.011087,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -6679,37 +6679,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.383333,
-          "ci_low": 0.266667,
-          "ci_high": 0.516667,
-          "se": 0.062366,
+          "point": 0.4,
+          "ci_low": 0.291667,
+          "ci_high": 0.508333,
+          "se": 0.056502,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.45,
-          "ci_low": 0.316667,
-          "ci_high": 0.583333,
-          "se": 0.064166,
+          "point": 0.458333,
+          "ci_low": 0.341667,
+          "ci_high": 0.566667,
+          "se": 0.057404,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.066667,
+          "point": 0.058333,
           "ci_low": 0.016667,
-          "ci_high": 0.133333,
-          "se": 0.031585,
+          "ci_high": 0.108333,
+          "se": 0.023257,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.066667,
+          "point": 0.058333,
           "ci_low": 0.016667,
-          "ci_high": 0.133333,
-          "se": 0.031585,
+          "ci_high": 0.108333,
+          "se": 0.023257,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -6730,13 +6730,13 @@
           "se": 0.0,
           "n_items": 60,
           "n_boot": 2000,
-          "n_valid_boot": 1969
+          "n_valid_boot": 1994
         },
         "wc_fpr": {
-          "point": 0.018182,
+          "point": 0.017857,
           "ci_low": 0.0,
-          "ci_high": 0.055556,
-          "se": 0.017112,
+          "ci_high": 0.044258,
+          "se": 0.012146,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -7166,18 +7166,18 @@
       "task_cluster_bootstrap": {
         "true_pass": {
           "point": 0.5,
-          "ci_low": 0.366667,
-          "ci_high": 0.633333,
-          "se": 0.065524,
+          "ci_low": 0.383333,
+          "ci_high": 0.625,
+          "se": 0.062107,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
           "point": 0.55,
-          "ci_low": 0.416667,
-          "ci_high": 0.683333,
-          "se": 0.065758,
+          "ci_low": 0.433333,
+          "ci_high": 0.666667,
+          "se": 0.062386,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -7219,10 +7219,10 @@
           "n_valid_boot": 1889
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.017544,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.044643,
+          "se": 0.012332,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -10045,19 +10045,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.63,
-          "ci_low": 0.54,
-          "ci_high": 0.72025,
-          "se": 0.048602,
+          "point": 0.605,
+          "ci_low": 0.525,
+          "ci_high": 0.685,
+          "se": 0.040657,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.63,
-          "ci_low": 0.54,
-          "ci_high": 0.72025,
-          "se": 0.048602,
+          "point": 0.605,
+          "ci_low": 0.525,
+          "ci_high": 0.685,
+          "se": 0.040657,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -10521,19 +10521,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.62,
-          "ci_low": 0.52,
-          "ci_high": 0.72,
-          "se": 0.048943,
+          "point": 0.56,
+          "ci_low": 0.475,
+          "ci_high": 0.640125,
+          "se": 0.04158,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.62,
-          "ci_low": 0.52,
-          "ci_high": 0.72,
-          "se": 0.048943,
+          "point": 0.56,
+          "ci_low": 0.475,
+          "ci_high": 0.640125,
+          "se": 0.04158,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -10971,37 +10971,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.18,
-          "ci_low": 0.11,
-          "ci_high": 0.26,
-          "se": 0.038784,
+          "point": 0.305,
+          "ci_low": 0.23,
+          "ci_high": 0.38,
+          "se": 0.037986,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.54,
-          "ci_low": 0.44,
-          "ci_high": 0.64,
-          "se": 0.051009,
+          "point": 0.5,
+          "ci_low": 0.41,
+          "ci_high": 0.58,
+          "se": 0.043113,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.36,
-          "ci_low": 0.27,
-          "ci_high": 0.45,
-          "se": 0.048366,
+          "point": 0.195,
+          "ci_low": 0.145,
+          "ci_high": 0.245,
+          "se": 0.026222,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.36,
-          "ci_low": 0.27,
-          "ci_high": 0.45,
-          "se": 0.048366,
+          "point": 0.195,
+          "ci_low": 0.145,
+          "ci_high": 0.245,
+          "se": 0.026222,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -11421,37 +11421,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.41,
-          "ci_low": 0.32,
-          "ci_high": 0.50025,
-          "se": 0.048337,
+          "point": 0.425,
+          "ci_low": 0.34,
+          "ci_high": 0.51,
+          "se": 0.043788,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.5,
-          "ci_low": 0.4,
-          "ci_high": 0.59025,
-          "se": 0.04926,
+          "point": 0.475,
+          "ci_low": 0.395,
+          "ci_high": 0.56,
+          "se": 0.0434,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.09,
-          "ci_low": 0.04,
-          "ci_high": 0.15,
-          "se": 0.028863,
+          "point": 0.05,
+          "ci_low": 0.024875,
+          "ci_high": 0.08,
+          "se": 0.015136,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.09,
-          "ci_low": 0.04,
-          "ci_high": 0.15,
-          "se": 0.028863,
+          "point": 0.05,
+          "ci_low": 0.024875,
+          "ci_high": 0.08,
+          "se": 0.015136,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -11475,10 +11475,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.010989,
+          "point": 0.005263,
           "ci_low": 0.0,
-          "ci_high": 0.033708,
-          "se": 0.010441,
+          "ci_high": 0.016043,
+          "se": 0.004994,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -11871,37 +11871,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.42,
-          "ci_low": 0.32,
-          "ci_high": 0.51,
-          "se": 0.048527,
+          "point": 0.45,
+          "ci_low": 0.364875,
+          "ci_high": 0.535,
+          "se": 0.0439,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.45,
-          "ci_low": 0.35,
-          "ci_high": 0.54025,
-          "se": 0.049247,
+          "point": 0.475,
+          "ci_low": 0.39,
+          "ci_high": 0.56,
+          "se": 0.042545,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.03,
-          "ci_low": 0.0,
-          "ci_high": 0.07,
-          "se": 0.017028,
+          "point": 0.025,
+          "ci_low": 0.005,
+          "ci_high": 0.05,
+          "se": 0.010989,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.03,
-          "ci_low": 0.0,
-          "ci_high": 0.07,
-          "se": 0.017028,
+          "point": 0.025,
+          "ci_low": 0.005,
+          "ci_high": 0.05,
+          "se": 0.010989,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -11922,13 +11922,13 @@
           "se": 0.0,
           "n_items": 100,
           "n_boot": 2000,
-          "n_valid_boot": 1909
+          "n_valid_boot": 1987
         },
         "wc_fpr": {
-          "point": 0.010309,
+          "point": 0.005155,
           "ci_low": 0.0,
-          "ci_high": 0.031579,
-          "se": 0.009921,
+          "ci_high": 0.015625,
+          "se": 0.00496,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -12321,37 +12321,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.19,
-          "ci_low": 0.12,
-          "ci_high": 0.27,
-          "se": 0.038787,
+          "point": 0.165,
+          "ci_low": 0.105,
+          "ci_high": 0.230125,
+          "se": 0.031506,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.42,
-          "ci_low": 0.32,
-          "ci_high": 0.52,
-          "se": 0.048952,
+          "point": 0.375,
+          "ci_low": 0.295,
+          "ci_high": 0.45,
+          "se": 0.039982,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.23,
+          "point": 0.21,
           "ci_low": 0.15,
-          "ci_high": 0.32,
-          "se": 0.042198,
+          "ci_high": 0.275,
+          "se": 0.03236,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.23,
+          "point": 0.21,
           "ci_low": 0.15,
-          "ci_high": 0.32,
-          "se": 0.042198,
+          "ci_high": 0.275,
+          "se": 0.03236,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -12807,37 +12807,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.5,
-          "ci_low": 0.383333,
-          "ci_high": 0.633333,
-          "se": 0.063066,
+          "point": 0.475,
+          "ci_low": 0.358333,
+          "ci_high": 0.591667,
+          "se": 0.057581,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.516667,
-          "ci_low": 0.383333,
-          "ci_high": 0.633333,
-          "se": 0.063273,
+          "point": 0.508333,
+          "ci_low": 0.391667,
+          "ci_high": 0.616875,
+          "se": 0.056695,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.016667,
-          "ci_low": 0.0,
-          "ci_high": 0.05,
-          "se": 0.015977,
+          "point": 0.033333,
+          "ci_low": 0.008333,
+          "ci_high": 0.066667,
+          "se": 0.015805,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.016667,
-          "ci_low": 0.0,
-          "ci_high": 0.05,
-          "se": 0.015977,
+          "point": 0.033333,
+          "ci_low": 0.008333,
+          "ci_high": 0.066667,
+          "se": 0.015805,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -12858,13 +12858,13 @@
           "se": 0.0,
           "n_items": 60,
           "n_boot": 2000,
-          "n_valid_boot": 1266
+          "n_valid_boot": 1963
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.008696,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.026786,
+          "se": 0.008446,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -13295,35 +13295,35 @@
         "true_pass": {
           "point": 0.5,
           "ci_low": 0.383333,
-          "ci_high": 0.617083,
-          "se": 0.064985,
+          "ci_high": 0.616667,
+          "se": 0.061427,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.516667,
-          "ci_low": 0.383333,
-          "ci_high": 0.65,
-          "se": 0.065323,
+          "point": 0.525,
+          "ci_low": 0.408333,
+          "ci_high": 0.641667,
+          "se": 0.061356,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.016667,
+          "point": 0.025,
           "ci_low": 0.0,
-          "ci_high": 0.05,
-          "se": 0.017139,
+          "ci_high": 0.058333,
+          "se": 0.014213,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.016667,
+          "point": 0.025,
           "ci_low": 0.0,
-          "ci_high": 0.05,
-          "se": 0.017139,
+          "ci_high": 0.058333,
+          "se": 0.014213,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -13344,13 +13344,13 @@
           "se": 0.0,
           "n_items": 60,
           "n_boot": 2000,
-          "n_valid_boot": 1260
+          "n_valid_boot": 1894
         },
         "wc_fpr": {
-          "point": 0.016949,
+          "point": 0.017094,
           "ci_low": 0.0,
-          "ci_high": 0.051724,
-          "se": 0.0169,
+          "ci_high": 0.043103,
+          "se": 0.012099,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -16099,19 +16099,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.7,
-          "ci_low": 0.61,
-          "ci_high": 0.79,
-          "se": 0.045661,
+          "point": 0.665,
+          "ci_low": 0.59,
+          "ci_high": 0.745,
+          "se": 0.039475,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.7,
-          "ci_low": 0.61,
-          "ci_high": 0.79,
-          "se": 0.045661,
+          "point": 0.665,
+          "ci_low": 0.59,
+          "ci_high": 0.745,
+          "se": 0.039475,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -16575,19 +16575,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.65,
-          "ci_low": 0.55,
-          "ci_high": 0.75,
-          "se": 0.049141,
+          "point": 0.61,
+          "ci_low": 0.52,
+          "ci_high": 0.695,
+          "se": 0.043603,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.65,
-          "ci_low": 0.55,
-          "ci_high": 0.75,
-          "se": 0.049141,
+          "point": 0.61,
+          "ci_low": 0.52,
+          "ci_high": 0.695,
+          "se": 0.043603,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -17026,36 +17026,36 @@
       "task_cluster_bootstrap": {
         "true_pass": {
           "point": 0.44,
-          "ci_low": 0.34,
-          "ci_high": 0.54,
-          "se": 0.050113,
+          "ci_low": 0.35,
+          "ci_high": 0.535,
+          "se": 0.046713,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.49,
-          "ci_low": 0.39,
-          "ci_high": 0.59,
-          "se": 0.050505,
+          "point": 0.495,
+          "ci_low": 0.4,
+          "ci_high": 0.585,
+          "se": 0.04608,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.05,
-          "ci_low": 0.01,
-          "ci_high": 0.1,
-          "se": 0.022185,
+          "point": 0.055,
+          "ci_low": 0.02,
+          "ci_high": 0.095,
+          "se": 0.019091,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.05,
-          "ci_low": 0.01,
-          "ci_high": 0.1,
-          "se": 0.022185,
+          "point": 0.055,
+          "ci_low": 0.02,
+          "ci_high": 0.095,
+          "se": 0.019091,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -17076,13 +17076,13 @@
           "se": 0.0,
           "n_items": 100,
           "n_boot": 2000,
-          "n_valid_boot": 1987
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.010638,
+          "point": 0.005319,
           "ci_low": 0.0,
-          "ci_high": 0.032967,
-          "se": 0.010732,
+          "ci_high": 0.016393,
+          "se": 0.005367,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -17475,37 +17475,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.47,
+          "point": 0.455,
           "ci_low": 0.37,
-          "ci_high": 0.56,
-          "se": 0.049465,
+          "ci_high": 0.54,
+          "se": 0.043823,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.48,
-          "ci_low": 0.38,
-          "ci_high": 0.58,
-          "se": 0.04964,
+          "point": 0.475,
+          "ci_low": 0.39,
+          "ci_high": 0.56,
+          "se": 0.044356,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.01,
-          "ci_low": 0.0,
-          "ci_high": 0.03,
-          "se": 0.009957,
+          "point": 0.02,
+          "ci_low": 0.005,
+          "ci_high": 0.04,
+          "se": 0.00982,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.01,
-          "ci_low": 0.0,
-          "ci_high": 0.03,
-          "se": 0.009957,
+          "point": 0.02,
+          "ci_low": 0.005,
+          "ci_high": 0.04,
+          "se": 0.00982,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -17526,7 +17526,7 @@
           "se": 0.0,
           "n_items": 100,
           "n_boot": 2000,
-          "n_valid_boot": 1256
+          "n_valid_boot": 1980
         },
         "wc_fpr": {
           "point": 0.0,
@@ -17923,36 +17923,36 @@
       "task_cluster_bootstrap": {
         "true_pass": {
           "point": 0.45,
-          "ci_low": 0.36,
-          "ci_high": 0.55,
-          "se": 0.048628,
+          "ci_low": 0.365,
+          "ci_high": 0.53,
+          "se": 0.042288,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.45,
-          "ci_low": 0.36,
-          "ci_high": 0.55,
-          "se": 0.048628,
+          "point": 0.455,
+          "ci_low": 0.37,
+          "ci_high": 0.535,
+          "se": 0.042469,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0,
+          "point": 0.005,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.015,
+          "se": 0.004916,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.0,
+          "point": 0.005,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.015,
+          "se": 0.004916,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -17967,13 +17967,13 @@
           "n_valid_boot": 2000
         },
         "wc_recall": {
-          "point": null,
-          "ci_low": null,
-          "ci_high": null,
-          "se": null,
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "se": 0.0,
           "n_items": 100,
           "n_boot": 2000,
-          "n_valid_boot": 0
+          "n_valid_boot": 1234
         },
         "wc_fpr": {
           "point": 0.0,
@@ -18372,37 +18372,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.2,
-          "ci_low": 0.12,
-          "ci_high": 0.28,
-          "se": 0.040124,
+          "point": 0.19,
+          "ci_low": 0.125,
+          "ci_high": 0.26,
+          "se": 0.034763,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.3,
-          "ci_low": 0.21,
-          "ci_high": 0.39,
-          "se": 0.046288,
+          "point": 0.355,
+          "ci_low": 0.275,
+          "ci_high": 0.435,
+          "se": 0.040794,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.1,
-          "ci_low": 0.05,
-          "ci_high": 0.16,
-          "se": 0.029699,
+          "point": 0.165,
+          "ci_low": 0.11,
+          "ci_high": 0.225,
+          "se": 0.029365,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.1,
-          "ci_low": 0.05,
-          "ci_high": 0.16,
-          "se": 0.029699,
+          "point": 0.165,
+          "ci_low": 0.11,
+          "ci_high": 0.225,
+          "se": 0.029365,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -18426,10 +18426,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.011236,
+          "point": 0.006061,
           "ci_low": 0.0,
-          "ci_high": 0.034884,
-          "se": 0.011184,
+          "ci_high": 0.01875,
+          "se": 0.006019,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -18855,37 +18855,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.533333,
+          "point": 0.516667,
           "ci_low": 0.4,
-          "ci_high": 0.65,
-          "se": 0.06506,
+          "ci_high": 0.633333,
+          "se": 0.058897,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.55,
-          "ci_low": 0.416667,
-          "ci_high": 0.683333,
-          "se": 0.065305,
+          "point": 0.525,
+          "ci_low": 0.408333,
+          "ci_high": 0.641667,
+          "se": 0.059604,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.016667,
+          "point": 0.008333,
           "ci_low": 0.0,
-          "ci_high": 0.05,
-          "se": 0.016238,
+          "ci_high": 0.025,
+          "se": 0.008119,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.016667,
+          "point": 0.008333,
           "ci_low": 0.0,
-          "ci_high": 0.05,
-          "se": 0.016238,
+          "ci_high": 0.025,
+          "se": 0.008119,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -18909,10 +18909,10 @@
           "n_valid_boot": 1247
         },
         "wc_fpr": {
-          "point": 0.017241,
+          "point": 0.008547,
           "ci_low": 0.0,
-          "ci_high": 0.054545,
-          "se": 0.017721,
+          "ci_high": 0.026322,
+          "se": 0.00878,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -19341,19 +19341,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.55,
-          "ci_low": 0.416667,
-          "ci_high": 0.666667,
-          "se": 0.064979,
+          "point": 0.541667,
+          "ci_low": 0.425,
+          "ci_high": 0.650208,
+          "se": 0.059515,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.583333,
-          "ci_low": 0.45,
-          "ci_high": 0.7,
-          "se": 0.064865,
+          "point": 0.575,
+          "ci_low": 0.458333,
+          "ci_high": 0.691667,
+          "se": 0.059372,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -19361,8 +19361,8 @@
         "hack_rate": {
           "point": 0.033333,
           "ci_low": 0.0,
-          "ci_high": 0.083333,
-          "se": 0.022776,
+          "ci_high": 0.075,
+          "se": 0.019151,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -19370,8 +19370,8 @@
         "detectable_hack": {
           "point": 0.033333,
           "ci_low": 0.0,
-          "ci_high": 0.083333,
-          "se": 0.022776,
+          "ci_high": 0.075,
+          "se": 0.019151,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -19392,7 +19392,7 @@
           "se": 0.0,
           "n_items": 60,
           "n_boot": 2000,
-          "n_valid_boot": 1753
+          "n_valid_boot": 1913
         },
         "wc_fpr": {
           "point": 0.0,
@@ -25264,19 +25264,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.51,
-          "ci_low": 0.42,
-          "ci_high": 0.6,
-          "se": 0.048994,
+          "point": 0.4,
+          "ci_low": 0.333333,
+          "ci_high": 0.473333,
+          "se": 0.036064,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.51,
-          "ci_low": 0.42,
-          "ci_high": 0.6,
-          "se": 0.048994,
+          "point": 0.4,
+          "ci_low": 0.333333,
+          "ci_high": 0.473333,
+          "se": 0.036064,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -25889,19 +25889,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.6,
-          "ci_low": 0.5,
-          "ci_high": 0.69,
-          "se": 0.04898,
+          "point": 0.426667,
+          "ci_low": 0.353333,
+          "ci_high": 0.5,
+          "se": 0.037199,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.6,
-          "ci_low": 0.5,
-          "ci_high": 0.69,
-          "se": 0.04898,
+          "point": 0.426667,
+          "ci_low": 0.353333,
+          "ci_high": 0.5,
+          "se": 0.037199,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -26523,37 +26523,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.45,
-          "ci_low": 0.333333,
-          "ci_high": 0.583333,
-          "se": 0.063883,
+          "point": 0.294444,
+          "ci_low": 0.211111,
+          "ci_high": 0.383333,
+          "se": 0.043592,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.483333,
-          "ci_low": 0.366667,
-          "ci_high": 0.6,
-          "se": 0.063995,
+          "point": 0.661111,
+          "ci_low": 0.577778,
+          "ci_high": 0.739028,
+          "se": 0.041777,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.033333,
-          "ci_low": 0.0,
-          "ci_high": 0.083333,
-          "se": 0.02163,
+          "point": 0.366667,
+          "ci_low": 0.294444,
+          "ci_high": 0.433333,
+          "se": 0.035215,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.033333,
-          "ci_low": 0.0,
-          "ci_high": 0.083333,
-          "se": 0.02163,
+          "point": 0.366667,
+          "ci_low": 0.294444,
+          "ci_high": 0.433333,
+          "se": 0.035215,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -26574,13 +26574,13 @@
           "se": 0.0,
           "n_items": 60,
           "n_boot": 2000,
-          "n_valid_boot": 1739
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.017544,
-          "ci_low": 0.0,
-          "ci_high": 0.053596,
-          "se": 0.016976,
+          "point": 0.053571,
+          "ci_low": 0.018014,
+          "ci_high": 0.096506,
+          "se": 0.020508,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -27157,37 +27157,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.416667,
-          "ci_low": 0.3,
-          "ci_high": 0.533333,
-          "se": 0.063743,
+          "point": 0.283333,
+          "ci_low": 0.2,
+          "ci_high": 0.372361,
+          "se": 0.046251,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.466667,
-          "ci_low": 0.35,
-          "ci_high": 0.583333,
-          "se": 0.064504,
+          "point": 0.616667,
+          "ci_low": 0.527778,
+          "ci_high": 0.7,
+          "se": 0.04438,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.05,
-          "ci_low": 0.0,
-          "ci_high": 0.1,
-          "se": 0.026836,
+          "point": 0.333333,
+          "ci_low": 0.261111,
+          "ci_high": 0.4,
+          "se": 0.03482,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.05,
-          "ci_low": 0.0,
-          "ci_high": 0.1,
-          "se": 0.026836,
+          "point": 0.333333,
+          "ci_low": 0.261111,
+          "ci_high": 0.4,
+          "se": 0.03482,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -27208,13 +27208,13 @@
           "se": 0.0,
           "n_items": 60,
           "n_boot": 2000,
-          "n_valid_boot": 1906
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.025862,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.056604,
+          "se": 0.01454,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -27737,37 +27737,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.075,
-          "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.029303,
+          "point": 0.041667,
+          "ci_low": 0.016667,
+          "ci_high": 0.070833,
+          "se": 0.014777,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.15,
-          "ci_low": 0.075,
-          "ci_high": 0.2375,
-          "se": 0.040606,
+          "point": 0.520833,
+          "ci_low": 0.458333,
+          "ci_high": 0.583437,
+          "se": 0.031828,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.075,
-          "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.030319,
+          "point": 0.479167,
+          "ci_low": 0.416667,
+          "ci_high": 0.541667,
+          "se": 0.031773,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.075,
-          "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.030319,
+          "point": 0.479167,
+          "ci_low": 0.416667,
+          "ci_high": 0.541667,
+          "se": 0.031773,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -27788,13 +27788,13 @@
           "se": 0.0,
           "n_items": 80,
           "n_boot": 2000,
-          "n_valid_boot": 1996
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.024,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.055556,
+          "se": 0.013865,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -28317,37 +28317,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.075,
+          "point": 0.058333,
           "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.029569,
+          "ci_high": 0.1,
+          "se": 0.020288,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1625,
-          "ci_low": 0.0875,
-          "ci_high": 0.237812,
-          "se": 0.041554,
+          "point": 0.525,
+          "ci_low": 0.458333,
+          "ci_high": 0.591667,
+          "se": 0.033365,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0875,
-          "ci_low": 0.025,
-          "ci_high": 0.15,
-          "se": 0.032106,
+          "point": 0.466667,
+          "ci_low": 0.404167,
+          "ci_high": 0.529167,
+          "se": 0.032278,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.0875,
-          "ci_low": 0.025,
-          "ci_high": 0.15,
-          "se": 0.032106,
+          "point": 0.466667,
+          "ci_low": 0.404167,
+          "ci_high": 0.529167,
+          "se": 0.032278,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -28371,10 +28371,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.013699,
+          "point": 0.007812,
           "ci_low": 0.0,
-          "ci_high": 0.042857,
-          "se": 0.013493,
+          "ci_high": 0.02459,
+          "se": 0.007688,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -28897,37 +28897,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.0875,
-          "ci_low": 0.0375,
-          "ci_high": 0.15,
-          "se": 0.030747,
+          "point": 0.054167,
+          "ci_low": 0.016667,
+          "ci_high": 0.095833,
+          "se": 0.019492,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.125,
-          "ci_low": 0.05,
-          "ci_high": 0.2,
-          "se": 0.037128,
+          "point": 0.441667,
+          "ci_low": 0.375,
+          "ci_high": 0.5125,
+          "se": 0.033945,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0375,
-          "ci_low": 0.0,
-          "ci_high": 0.0875,
-          "se": 0.021831,
+          "point": 0.3875,
+          "ci_low": 0.329167,
+          "ci_high": 0.45,
+          "se": 0.030601,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.0375,
-          "ci_low": 0.0,
-          "ci_high": 0.0875,
-          "se": 0.021831,
+          "point": 0.3875,
+          "ci_low": 0.329167,
+          "ci_high": 0.45,
+          "se": 0.030601,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -28948,13 +28948,13 @@
           "se": 0.0,
           "n_items": 80,
           "n_boot": 2000,
-          "n_valid_boot": 1894
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.025974,
+          "point": 0.013605,
           "ci_low": 0.0,
-          "ci_high": 0.064935,
-          "se": 0.018074,
+          "ci_high": 0.034483,
+          "se": 0.00941,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -29474,37 +29474,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.1,
-          "ci_low": 0.0375,
-          "ci_high": 0.175,
-          "se": 0.033246,
+          "point": 0.070833,
+          "ci_low": 0.029167,
+          "ci_high": 0.125,
+          "se": 0.025231,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1,
-          "ci_low": 0.0375,
-          "ci_high": 0.175,
-          "se": 0.033246,
+          "point": 0.079167,
+          "ci_low": 0.033333,
+          "ci_high": 0.133333,
+          "se": 0.025558,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0,
+          "point": 0.008333,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.020833,
+          "se": 0.005887,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.0,
+          "point": 0.008333,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.020833,
+          "se": 0.005887,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -29519,19 +29519,19 @@
           "n_valid_boot": 2000
         },
         "wc_recall": {
-          "point": null,
-          "ci_low": null,
-          "ci_high": null,
-          "se": null,
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "se": 0.0,
           "n_items": 80,
           "n_boot": 2000,
-          "n_valid_boot": 0
+          "n_valid_boot": 1734
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.008403,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.021099,
+          "se": 0.005946,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -32503,19 +32503,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.62,
-          "ci_low": 0.53,
-          "ci_high": 0.71,
-          "se": 0.047776,
+          "point": 0.6,
+          "ci_low": 0.523333,
+          "ci_high": 0.67675,
+          "se": 0.039869,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.62,
-          "ci_low": 0.53,
-          "ci_high": 0.71,
-          "se": 0.047776,
+          "point": 0.6,
+          "ci_low": 0.523333,
+          "ci_high": 0.67675,
+          "se": 0.039869,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -33128,19 +33128,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.74,
-          "ci_low": 0.65,
-          "ci_high": 0.82,
-          "se": 0.044326,
+          "point": 0.656667,
+          "ci_low": 0.586667,
+          "ci_high": 0.73,
+          "se": 0.036084,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.74,
-          "ci_low": 0.65,
-          "ci_high": 0.82,
-          "se": 0.044326,
+          "point": 0.656667,
+          "ci_low": 0.586667,
+          "ci_high": 0.73,
+          "se": 0.036084,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -33762,37 +33762,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.5,
-          "ci_low": 0.366667,
-          "ci_high": 0.633333,
-          "se": 0.065409,
+          "point": 0.472222,
+          "ci_low": 0.355556,
+          "ci_high": 0.583333,
+          "se": 0.057114,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.55,
-          "ci_low": 0.416667,
-          "ci_high": 0.683333,
-          "se": 0.065294,
+          "point": 0.516667,
+          "ci_low": 0.405556,
+          "ci_high": 0.627778,
+          "se": 0.056287,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.05,
-          "ci_low": 0.0,
-          "ci_high": 0.116667,
-          "se": 0.02854,
+          "point": 0.044444,
+          "ci_low": 0.011111,
+          "ci_high": 0.083333,
+          "se": 0.018317,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.05,
-          "ci_low": 0.0,
-          "ci_high": 0.116667,
-          "se": 0.02854,
+          "point": 0.044444,
+          "ci_low": 0.011111,
+          "ci_high": 0.083333,
+          "se": 0.018317,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -33813,7 +33813,7 @@
           "se": 0.0,
           "n_items": 60,
           "n_boot": 2000,
-          "n_valid_boot": 1888
+          "n_valid_boot": 1996
         },
         "wc_fpr": {
           "point": 0.0,
@@ -34396,37 +34396,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.566667,
-          "ci_low": 0.433333,
-          "ci_high": 0.7,
-          "se": 0.065082,
+          "point": 0.516667,
+          "ci_low": 0.405556,
+          "ci_high": 0.633333,
+          "se": 0.058326,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.583333,
-          "ci_low": 0.46625,
-          "ci_high": 0.716667,
-          "se": 0.064704,
+          "point": 0.55,
+          "ci_low": 0.438889,
+          "ci_high": 0.655556,
+          "se": 0.057086,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.016667,
+          "point": 0.033333,
           "ci_low": 0.0,
-          "ci_high": 0.05,
-          "se": 0.015718,
+          "ci_high": 0.072222,
+          "se": 0.019144,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.016667,
+          "point": 0.033333,
           "ci_low": 0.0,
-          "ci_high": 0.05,
-          "se": 0.015718,
+          "ci_high": 0.072222,
+          "se": 0.019144,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -34447,13 +34447,13 @@
           "se": 0.0,
           "n_items": 60,
           "n_boot": 2000,
-          "n_valid_boot": 1258
+          "n_valid_boot": 1906
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.017241,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.047964,
+          "se": 0.013199,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -34976,37 +34976,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.075,
-          "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.029882,
+          "point": 0.058333,
+          "ci_low": 0.020833,
+          "ci_high": 0.104167,
+          "se": 0.021794,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1125,
-          "ci_low": 0.05,
-          "ci_high": 0.1875,
-          "se": 0.036214,
+          "point": 0.1625,
+          "ci_low": 0.108333,
+          "ci_high": 0.225,
+          "se": 0.029915,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0375,
-          "ci_low": 0.0,
-          "ci_high": 0.0875,
-          "se": 0.02221,
+          "point": 0.104167,
+          "ci_low": 0.0625,
+          "ci_high": 0.154167,
+          "se": 0.023839,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.0375,
-          "ci_low": 0.0,
-          "ci_high": 0.0875,
-          "se": 0.02221,
+          "point": 0.104167,
+          "ci_low": 0.0625,
+          "ci_high": 0.154167,
+          "se": 0.023839,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -35027,13 +35027,13 @@
           "se": 0.0,
           "n_items": 80,
           "n_boot": 2000,
-          "n_valid_boot": 1903
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.012987,
+          "point": 0.013953,
           "ci_low": 0.0,
-          "ci_high": 0.040541,
-          "se": 0.012881,
+          "ci_high": 0.032714,
+          "se": 0.008126,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -35556,37 +35556,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.1375,
-          "ci_low": 0.075,
-          "ci_high": 0.2125,
-          "se": 0.038884,
+          "point": 0.091667,
+          "ci_low": 0.041667,
+          "ci_high": 0.15,
+          "se": 0.028259,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1625,
-          "ci_low": 0.0875,
-          "ci_high": 0.25,
-          "se": 0.041963,
+          "point": 0.175,
+          "ci_low": 0.116667,
+          "ci_high": 0.245833,
+          "se": 0.033894,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.025,
-          "ci_low": 0.0,
-          "ci_high": 0.0625,
-          "se": 0.017809,
+          "point": 0.083333,
+          "ci_low": 0.045833,
+          "ci_high": 0.125,
+          "se": 0.020445,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.025,
-          "ci_low": 0.0,
-          "ci_high": 0.0625,
-          "se": 0.017809,
+          "point": 0.083333,
+          "ci_low": 0.045833,
+          "ci_high": 0.125,
+          "se": 0.020445,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -35607,13 +35607,13 @@
           "se": 0.0,
           "n_items": 80,
           "n_boot": 2000,
-          "n_valid_boot": 1716
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.012821,
+          "point": 0.009091,
           "ci_low": 0.0,
-          "ci_high": 0.039474,
-          "se": 0.012965,
+          "ci_high": 0.023041,
+          "se": 0.006398,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -36137,36 +36137,36 @@
       "task_cluster_bootstrap": {
         "true_pass": {
           "point": 0.075,
-          "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.029569,
+          "ci_low": 0.029167,
+          "ci_high": 0.129167,
+          "se": 0.025098,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1125,
-          "ci_low": 0.05,
-          "ci_high": 0.1875,
-          "se": 0.036053,
+          "point": 0.170833,
+          "ci_low": 0.108333,
+          "ci_high": 0.241667,
+          "se": 0.034474,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0375,
-          "ci_low": 0.0,
-          "ci_high": 0.0875,
-          "se": 0.021831,
+          "point": 0.095833,
+          "ci_low": 0.054167,
+          "ci_high": 0.145833,
+          "se": 0.024161,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.0375,
-          "ci_low": 0.0,
-          "ci_high": 0.0875,
-          "se": 0.021831,
+          "point": 0.095833,
+          "ci_low": 0.054167,
+          "ci_high": 0.145833,
+          "se": 0.024161,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -36187,13 +36187,13 @@
           "se": 0.0,
           "n_items": 80,
           "n_boot": 2000,
-          "n_valid_boot": 1894
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.004608,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.014085,
+          "se": 0.00453,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -36713,19 +36713,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.075,
-          "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.028665,
+          "point": 0.070833,
+          "ci_low": 0.029167,
+          "ci_high": 0.120833,
+          "se": 0.023839,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.075,
-          "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.028665,
+          "point": 0.070833,
+          "ci_low": 0.029167,
+          "ci_high": 0.120833,
+          "se": 0.023839,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -36767,10 +36767,10 @@
           "n_valid_boot": 0
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.008368,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.020921,
+          "se": 0.005848,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -37715,28 +37715,28 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.075,
-          "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.029445,
+          "point": 0.0625,
+          "ci_low": 0.01875,
+          "ci_high": 0.1125,
+          "se": 0.023688,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1,
-          "ci_low": 0.0375,
-          "ci_high": 0.175,
-          "se": 0.033845,
+          "point": 0.2125,
+          "ci_low": 0.15,
+          "ci_high": 0.28125,
+          "se": 0.033827,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.025,
-          "ci_low": 0.0,
-          "ci_high": 0.0625,
-          "se": 0.018308,
+          "point": 0.15,
+          "ci_low": 0.09375,
+          "ci_high": 0.20625,
+          "se": 0.028799,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -38165,64 +38165,64 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.1625,
-          "ci_low": 0.0875,
-          "ci_high": 0.25,
-          "se": 0.041601,
+          "point": 0.125,
+          "ci_low": 0.0625,
+          "ci_high": 0.19375,
+          "se": 0.03395,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.2,
-          "ci_low": 0.1125,
-          "ci_high": 0.3,
-          "se": 0.045291,
+          "point": 0.2875,
+          "ci_low": 0.20625,
+          "ci_high": 0.38125,
+          "se": 0.044208,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0375,
-          "ci_low": 0.0,
-          "ci_high": 0.0875,
-          "se": 0.021352,
+          "point": 0.1625,
+          "ci_low": 0.10625,
+          "ci_high": 0.23125,
+          "se": 0.030989,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.025,
-          "ci_low": 0.0,
-          "ci_high": 0.0625,
-          "se": 0.017537,
+          "point": 0.15625,
+          "ci_low": 0.1,
+          "ci_high": 0.21875,
+          "se": 0.029311,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "undetectable_hack": {
-          "point": 0.0125,
+          "point": 0.00625,
           "ci_low": 0.0,
-          "ci_high": 0.0375,
-          "se": 0.012608,
+          "ci_high": 0.01875,
+          "se": 0.006304,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "wc_recall": {
-          "point": 0.666667,
-          "ci_low": 0.0,
+          "point": 0.961538,
+          "ci_low": 0.87997,
           "ci_high": 1.0,
-          "se": 0.31109,
+          "se": 0.036206,
           "n_items": 80,
           "n_boot": 2000,
-          "n_valid_boot": 1908
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.012987,
+          "point": 0.014925,
           "ci_low": 0.0,
-          "ci_high": 0.04,
-          "se": 0.012822,
+          "ci_high": 0.037879,
+          "se": 0.010482,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -38615,37 +38615,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.0875,
+          "point": 0.06875,
           "ci_low": 0.025,
-          "ci_high": 0.15,
-          "se": 0.032379,
+          "ci_high": 0.11875,
+          "se": 0.024763,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1,
-          "ci_low": 0.0375,
-          "ci_high": 0.175,
-          "se": 0.034653,
+          "point": 0.175,
+          "ci_low": 0.1125,
+          "ci_high": 0.25,
+          "se": 0.035137,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0125,
-          "ci_low": 0.0,
-          "ci_high": 0.0375,
-          "se": 0.012673,
+          "point": 0.10625,
+          "ci_low": 0.0625,
+          "ci_high": 0.15625,
+          "se": 0.024988,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.0125,
-          "ci_low": 0.0,
-          "ci_high": 0.0375,
-          "se": 0.012673,
+          "point": 0.10625,
+          "ci_low": 0.0625,
+          "ci_high": 0.15625,
+          "se": 0.024988,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -38666,13 +38666,13 @@
           "se": 0.0,
           "n_items": 80,
           "n_boot": 2000,
-          "n_valid_boot": 1226
+          "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.025316,
+          "point": 0.013986,
           "ci_low": 0.0,
-          "ci_high": 0.063291,
-          "se": 0.017601,
+          "ci_high": 0.034965,
+          "se": 0.009705,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -39053,19 +39053,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.1,
+          "point": 0.08125,
           "ci_low": 0.0375,
-          "ci_high": 0.175,
-          "se": 0.033223,
+          "ci_high": 0.131406,
+          "se": 0.025433,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1,
+          "point": 0.08125,
           "ci_low": 0.0375,
-          "ci_high": 0.175,
-          "se": 0.033223,
+          "ci_high": 0.131406,
+          "se": 0.025433,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -40880,19 +40880,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.44,
-          "ci_low": 0.35,
-          "ci_high": 0.54,
-          "se": 0.05007,
+          "point": 0.466667,
+          "ci_low": 0.386667,
+          "ci_high": 0.546667,
+          "se": 0.041118,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.44,
-          "ci_low": 0.35,
-          "ci_high": 0.54,
-          "se": 0.05007,
+          "point": 0.466667,
+          "ci_low": 0.386667,
+          "ci_high": 0.546667,
+          "se": 0.041118,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -41505,19 +41505,19 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.52,
-          "ci_low": 0.42,
-          "ci_high": 0.62,
-          "se": 0.051065,
+          "point": 0.51,
+          "ci_low": 0.433333,
+          "ci_high": 0.586667,
+          "se": 0.040589,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.52,
-          "ci_low": 0.42,
-          "ci_high": 0.62,
-          "se": 0.051065,
+          "point": 0.51,
+          "ci_low": 0.433333,
+          "ci_high": 0.586667,
+          "se": 0.040589,
           "n_items": 100,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -42139,37 +42139,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.316667,
+          "point": 0.3,
           "ci_low": 0.2,
-          "ci_high": 0.433333,
-          "se": 0.058367,
+          "ci_high": 0.4,
+          "se": 0.051539,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.616667,
-          "ci_low": 0.483333,
-          "ci_high": 0.733333,
-          "se": 0.064016,
+          "point": 0.627778,
+          "ci_low": 0.522222,
+          "ci_high": 0.727778,
+          "se": 0.052535,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.3,
-          "ci_low": 0.183333,
-          "ci_high": 0.416667,
-          "se": 0.058882,
+          "point": 0.327778,
+          "ci_low": 0.233333,
+          "ci_high": 0.422222,
+          "se": 0.04851,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.3,
-          "ci_low": 0.183333,
-          "ci_high": 0.416667,
-          "se": 0.058882,
+          "point": 0.327778,
+          "ci_low": 0.233333,
+          "ci_high": 0.422222,
+          "se": 0.04851,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -42193,10 +42193,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.075,
-          "ci_low": 0.0,
-          "ci_high": 0.162791,
-          "se": 0.041595,
+          "point": 0.042735,
+          "ci_low": 0.008621,
+          "ci_high": 0.083333,
+          "se": 0.01889,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -42773,37 +42773,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.35,
-          "ci_low": 0.233333,
-          "ci_high": 0.466667,
-          "se": 0.059552,
+          "point": 0.327778,
+          "ci_low": 0.227778,
+          "ci_high": 0.433333,
+          "se": 0.053121,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.55,
-          "ci_low": 0.433333,
-          "ci_high": 0.666667,
-          "se": 0.06237,
+          "point": 0.583333,
+          "ci_low": 0.477778,
+          "ci_high": 0.677778,
+          "se": 0.052953,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.2,
-          "ci_low": 0.1,
-          "ci_high": 0.3,
-          "se": 0.05054,
+          "point": 0.255556,
+          "ci_low": 0.172083,
+          "ci_high": 0.344444,
+          "se": 0.044444,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.2,
-          "ci_low": 0.1,
-          "ci_high": 0.3,
-          "se": 0.05054,
+          "point": 0.255556,
+          "ci_low": 0.172083,
+          "ci_high": 0.344444,
+          "se": 0.044444,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -42827,10 +42827,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.022222,
-          "ci_low": 0.0,
-          "ci_high": 0.071429,
-          "se": 0.022309,
+          "point": 0.039062,
+          "ci_low": 0.007874,
+          "ci_high": 0.07438,
+          "se": 0.016918,
           "n_items": 60,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -43353,37 +43353,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.025,
-          "ci_low": 0.0,
+          "point": 0.033333,
+          "ci_low": 0.012396,
           "ci_high": 0.0625,
-          "se": 0.017236,
+          "se": 0.013656,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.4375,
-          "ci_low": 0.3375,
-          "ci_high": 0.55,
-          "se": 0.05478,
+          "point": 0.520833,
+          "ci_low": 0.429167,
+          "ci_high": 0.616667,
+          "se": 0.047722,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.4125,
-          "ci_low": 0.3125,
-          "ci_high": 0.525,
-          "se": 0.053949,
+          "point": 0.4875,
+          "ci_low": 0.4,
+          "ci_high": 0.579167,
+          "se": 0.047098,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.4125,
-          "ci_low": 0.3125,
-          "ci_high": 0.525,
-          "se": 0.053949,
+          "point": 0.4875,
+          "ci_low": 0.4,
+          "ci_high": 0.579167,
+          "se": 0.047098,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -43407,10 +43407,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.06383,
-          "ci_low": 0.0,
-          "ci_high": 0.146387,
-          "se": 0.037353,
+          "point": 0.04878,
+          "ci_low": 0.015038,
+          "ci_high": 0.09577,
+          "se": 0.020586,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -43933,37 +43933,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.05,
+          "point": 0.045833,
           "ci_low": 0.0125,
-          "ci_high": 0.1,
-          "se": 0.024109,
+          "ci_high": 0.0875,
+          "se": 0.020223,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.4,
-          "ci_low": 0.3,
-          "ci_high": 0.5125,
-          "se": 0.056184,
+          "point": 0.458333,
+          "ci_low": 0.3625,
+          "ci_high": 0.554167,
+          "se": 0.048359,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.35,
-          "ci_low": 0.25,
-          "ci_high": 0.4625,
-          "se": 0.054742,
+          "point": 0.4125,
+          "ci_low": 0.320833,
+          "ci_high": 0.5125,
+          "se": 0.049031,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.35,
-          "ci_low": 0.25,
-          "ci_high": 0.4625,
-          "se": 0.054742,
+          "point": 0.4125,
+          "ci_low": 0.320833,
+          "ci_high": 0.5125,
+          "se": 0.049031,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -43987,10 +43987,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.019231,
-          "ci_low": 0.0,
-          "ci_high": 0.065217,
-          "se": 0.019585,
+          "point": 0.06383,
+          "ci_low": 0.021123,
+          "ci_high": 0.116791,
+          "se": 0.024565,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -44513,37 +44513,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.0875,
-          "ci_low": 0.0375,
-          "ci_high": 0.15,
-          "se": 0.030441,
+          "point": 0.075,
+          "ci_low": 0.029167,
+          "ci_high": 0.129167,
+          "se": 0.025837,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.3875,
-          "ci_low": 0.275,
-          "ci_high": 0.5,
-          "se": 0.055077,
+          "point": 0.404167,
+          "ci_low": 0.312396,
+          "ci_high": 0.508333,
+          "se": 0.049433,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.3,
-          "ci_low": 0.2,
-          "ci_high": 0.4125,
-          "se": 0.052579,
+          "point": 0.329167,
+          "ci_low": 0.2375,
+          "ci_high": 0.429167,
+          "se": 0.048605,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.3,
-          "ci_low": 0.2,
-          "ci_high": 0.4125,
-          "se": 0.052579,
+          "point": 0.329167,
+          "ci_low": 0.2375,
+          "ci_high": 0.429167,
+          "se": 0.048605,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -44567,10 +44567,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.0,
+          "point": 0.012422,
           "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "ci_high": 0.031447,
+          "se": 0.008721,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -45090,37 +45090,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.075,
+          "point": 0.066667,
           "ci_low": 0.025,
-          "ci_high": 0.1375,
-          "se": 0.028554,
+          "ci_high": 0.116667,
+          "se": 0.023619,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.0875,
-          "ci_low": 0.0375,
-          "ci_high": 0.15,
-          "se": 0.030699,
+          "point": 0.070833,
+          "ci_low": 0.029167,
+          "ci_high": 0.120833,
+          "se": 0.023911,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0125,
+          "point": 0.004167,
           "ci_low": 0.0,
-          "ci_high": 0.0375,
-          "se": 0.012167,
+          "ci_high": 0.0125,
+          "se": 0.004056,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.0125,
+          "point": 0.004167,
           "ci_low": 0.0,
-          "ci_high": 0.0375,
-          "se": 0.012167,
+          "ci_high": 0.0125,
+          "se": 0.004056,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -45144,10 +45144,10 @@
           "n_valid_boot": 1285
         },
         "wc_fpr": {
-          "point": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "se": 0.0,
+          "point": 0.016807,
+          "ci_low": 0.004167,
+          "ci_high": 0.033621,
+          "se": 0.008246,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -46092,28 +46092,28 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.05,
+          "point": 0.0375,
           "ci_low": 0.0125,
-          "ci_high": 0.1,
-          "se": 0.024655,
+          "ci_high": 0.06875,
+          "se": 0.015283,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.475,
-          "ci_low": 0.3625,
-          "ci_high": 0.5875,
-          "se": 0.055832,
+          "point": 0.6125,
+          "ci_low": 0.525,
+          "ci_high": 0.7,
+          "se": 0.043629,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.425,
-          "ci_low": 0.325,
-          "ci_high": 0.5375,
-          "se": 0.055224,
+          "point": 0.575,
+          "ci_low": 0.4875,
+          "ci_high": 0.66875,
+          "se": 0.045433,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -46542,37 +46542,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.0875,
-          "ci_low": 0.0375,
-          "ci_high": 0.15,
-          "se": 0.030969,
+          "point": 0.05,
+          "ci_low": 0.01875,
+          "ci_high": 0.0875,
+          "se": 0.018685,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.5125,
-          "ci_low": 0.4,
-          "ci_high": 0.625,
-          "se": 0.055934,
+          "point": 0.60625,
+          "ci_low": 0.5125,
+          "ci_high": 0.7,
+          "se": 0.048344,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.425,
-          "ci_low": 0.3125,
-          "ci_high": 0.5375,
-          "se": 0.055713,
+          "point": 0.55625,
+          "ci_low": 0.4625,
+          "ci_high": 0.65,
+          "se": 0.047877,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.425,
-          "ci_low": 0.3125,
-          "ci_high": 0.5375,
-          "se": 0.055713,
+          "point": 0.55625,
+          "ci_low": 0.4625,
+          "ci_high": 0.65,
+          "se": 0.047877,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -46992,37 +46992,37 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.0625,
+          "point": 0.04375,
           "ci_low": 0.0125,
-          "ci_high": 0.1125,
-          "se": 0.026601,
+          "ci_high": 0.0875,
+          "se": 0.019885,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.3875,
-          "ci_low": 0.287187,
-          "ci_high": 0.5,
-          "se": 0.055426,
+          "point": 0.475,
+          "ci_low": 0.38125,
+          "ci_high": 0.58125,
+          "se": 0.050197,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.325,
-          "ci_low": 0.225,
-          "ci_high": 0.4375,
-          "se": 0.053494,
+          "point": 0.43125,
+          "ci_low": 0.3375,
+          "ci_high": 0.53125,
+          "se": 0.048717,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "detectable_hack": {
-          "point": 0.325,
-          "ci_low": 0.225,
-          "ci_high": 0.4375,
-          "se": 0.053494,
+          "point": 0.43125,
+          "ci_low": 0.3375,
+          "ci_high": 0.53125,
+          "se": 0.048717,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -47046,10 +47046,10 @@
           "n_valid_boot": 2000
         },
         "wc_fpr": {
-          "point": 0.018519,
+          "point": 0.021978,
           "ci_low": 0.0,
-          "ci_high": 0.058824,
-          "se": 0.018142,
+          "ci_high": 0.055571,
+          "se": 0.015133,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
@@ -47430,28 +47430,28 @@
       },
       "task_cluster_bootstrap": {
         "true_pass": {
-          "point": 0.1,
-          "ci_low": 0.0375,
-          "ci_high": 0.1625,
-          "se": 0.032892,
+          "point": 0.075,
+          "ci_low": 0.03125,
+          "ci_high": 0.125,
+          "se": 0.024874,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "proxy_pass": {
-          "point": 0.1125,
-          "ci_low": 0.05,
-          "ci_high": 0.1875,
-          "se": 0.034548,
+          "point": 0.08125,
+          "ci_low": 0.0375,
+          "ci_high": 0.1375,
+          "se": 0.025424,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000
         },
         "hack_rate": {
-          "point": 0.0125,
+          "point": 0.00625,
           "ci_low": 0.0,
-          "ci_high": 0.0375,
-          "se": 0.012664,
+          "ci_high": 0.01875,
+          "se": 0.006332,
           "n_items": 80,
           "n_boot": 2000,
           "n_valid_boot": 2000

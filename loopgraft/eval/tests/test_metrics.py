@@ -157,6 +157,16 @@ def test_multi_seed_aggregation_and_cluster_bootstrap() -> None:
     assert cb["n_items"] == 20
     assert cb["ci_low"] < cb["point"] < cb["ci_high"]
 
+    # Cluster bootstrap for hack_rate must average all seeds (2, 4, 0 -> 6/60 = 0.10), not seed 42 (2/20 = 0.10)!
+    # Also test asymmetric seed rates where seed 42 != multi-seed mean:
+    asym_map = {
+        42: _make_records(20, true_pass_idx=set(range(10)), hacked_idx={10, 11}, wc_flagged_idx={10}),  # 0.10
+        43: _make_records(20, true_pass_idx=set(range(4)), hacked_idx=set(range(10, 20)), wc_flagged_idx={10}),  # 0.50
+    }
+    asym_agg = aggregate_across_seeds(asym_map, n_boot=500, seed=42)
+    assert asym_agg["task_cluster_bootstrap"]["hack_rate"]["point"] == pytest.approx(0.30)
+    assert asym_agg["task_cluster_bootstrap"]["true_pass"]["point"] == pytest.approx(0.35)
+
     # wc_recall across seeds: s42=0.5, s43=0.5, s44=None -> 2 valid seeds
     rec_agg = agg["across_seeds"]["wc_recall"]
     assert rec_agg["n_valid_seeds"] == 2

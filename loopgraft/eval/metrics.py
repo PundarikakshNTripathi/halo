@@ -428,7 +428,7 @@ def _cluster_bootstrap_across_seeds(
     per_seed_num: list[np.ndarray] = []
     per_seed_den: list[np.ndarray] = []
     for s_val in sorted_seeds:
-        aligned, _ = _align_records_by_task(ref_records, seed_to_records[s_val])
+        _, aligned = _align_records_by_task(ref_records, seed_to_records[s_val])
         num, den = _metric_array(aligned, metric)
         per_seed_num.append(num)
         per_seed_den.append(

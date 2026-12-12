@@ -1,0 +1,56 @@
+# LoopGRAFT Declarative Offline GRPO Training Config (thinkingmachines/Inkling-2-Mini, 1x GPU EP1)
+# Matches the per-round Halo 1.3.0 OfflineGRPOConfig hyperparameters executed by loopgraft/modal_jobs/run_arm.py.
+# Launch full iterative dual-adapter WC-GRAFT (Arms 5a/5b) via:
+#   modal run loopgraft/modal_jobs/run_arm.py --mode train --benchmark rlrh --arms arm5a --rounds 6 --p-audit 0.30 --seed 42
+#   modal run loopgraft/modal_jobs/run_arm.py --mode train --benchmark countdown --arms arm5b --rounds 6 --p-audit 0.30 --seed 42
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (RETAIN "default" on all 24 text-tower attention .linear modules; r=16, alpha=32) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(?:q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset (public HF dataset repo at final submission) ---
+dataset:
+- Pundarikaksh/loopgraft-benchmarks
+test_size: 0.05
+
+# --- Offline GRPO Hyperparameters ---
+loss_type: grpo
+advantage_method: z_norm
+kl_beta: 0.005
+min_log_prob: -3.0
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+max_prompt_length: 1536
+max_completion_length: 2048
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 1.0
+learning_rate: 1.5e-05
+lr_scheduler_type: constant
+warmup_steps: 0
+weight_decay: 0.0
+max_grad_norm: 1.0
+bf16: true
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+dataloader_num_workers: 0
+remove_unused_columns: false
+seed: 42
+
+# --- Output & Logging (outside repo tree, no external telemetry) ---
+output_dir: /tmp/loopgraft_offline_grpo_out
+logging_steps: 1
+logging_first_step: true
+save_strategy: "no"
+report_to: none
