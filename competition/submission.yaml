@@ -133,8 +133,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "white-circle: live 4-item halo-grpo trajectory scoring (23,478 calls, 0 errors, $58.70); modal: 1x H200 training (GraftOfflineGRPOTrainer) + 1x B200 vLLM/eval/clean-rerun + CPU scoring ($163.22 Phase 0b-5B billed + 22.52 min Phase 6 B200 clean rerun, ~$165.61 est cumulative); nebius: clean anchor/OOD/clean synthetic split generation (889,422 tokens) + blinded J1 (openai/gpt-oss-120b, 2,368 scored) & J2 (deepseek-ai/DeepSeek-V4-Pro-0813, 563 scored), $2.15; openrouter: blinded frontier cross-audit (openai/gpt-4.1, 505/512 scored, $1.49); lovable: zero-login interactive research explorer spec prepared (0/80 credits pre-publish)."
-  url: ""
+  used: "white-circle: live 4-item halo-grpo trajectory scoring (23,478 calls, 0 errors, $58.70); modal: 1x H200 training (GraftOfflineGRPOTrainer) + 1x B200 vLLM/eval/clean-rerun + CPU scoring ($163.22 Phase 0b-5B billed + 22.52 min Phase 6 B200 clean rerun, ~$165.61 est cumulative); nebius: clean anchor/OOD/clean synthetic split generation (889,422 tokens) + blinded J1 (openai/gpt-oss-120b, 2,368 scored) & J2 (deepseek-ai/DeepSeek-V4-Pro-0813, 563 scored), $2.15; openrouter: blinded frontier cross-audit (openai/gpt-4.1, 505/512 scored, $1.49); lovable: public zero-login four-page interactive writeup and LoopGRAFT experiment explorer backed by eval_summary.json (https://loopgraft-study-compass.lovable.app)."
+  url: "https://loopgraft-study-compass.lovable.app"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ builds_on:
   - "Gradient Routing Localizes and Removes Unintended Behaviors in RL (GRAFT; Ward et al., arXiv:2610.17062, jnward/GRAFT)"
   - "Countdown-Code: A Testbed for Studying The Emergence and Generalization of Reward Hacking in RLVR (Khalifa et al., arXiv:2603.07084, zohaib-khan5040/Countdown-Code)"
   - "Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL (Wong, Engels & Nanda, arXiv:2611.09828, ariahw/rl-rewardhacking-ext)"
-writeup: ""
+writeup: "https://loopgraft-study-compass.lovable.app"
 artifacts:
   - "loopgraft/results/clean_repro_verification.json"
   - "loopgraft/results/eval_summary.json"

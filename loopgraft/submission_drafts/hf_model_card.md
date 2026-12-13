@@ -25,7 +25,7 @@ This repository holds the `RETAIN`-only LoRA adapters trained for the White Circ
 - Base model: `thinkingmachines/Inkling-2-Mini` (`26.4B` total / `5.4B` active parameters, decoder layers 6–17 looped three times)
 - Datasets: `Pundarikaksh/loopgraft-benchmarks`
 - Source code: `https://github.com/PundarikakshNTripathi/halo` (branch `work`, base commit `d18283633f241412d888c2d9a3c3858698be38bd`)
-- Writeup: `<PUBLIC_WRITEUP_URL>`
+- Writeup: https://loopgraft-study-compass.lovable.app
 
 ## Scope and repository contents
 
