@@ -14,14 +14,14 @@ tags:
 - nebius
 ---
 
-# LoopGRAFT Benchmark and Anchor Splits
+# LoopGRAFT benchmark and anchor splits
 
-This dataset repository holds the 7 deterministic, contamination-verified splits used to train and evaluate LoopGRAFT on `thinkingmachines/Inkling-2-Mini` for the **White Circle Halo Competition** (`ft-inkling` track, trained with **Halo 1.3.0**).
+This dataset repository holds the 7 deterministic, contamination-checked splits used to train and evaluate LoopGRAFT on `thinkingmachines/Inkling-2-Mini` for the White Circle Halo Competition (`ft-inkling` track, trained with Halo `1.3.0`).
 
-- **Team lead:** `@PundarikakshNTripathi`
-- **Writeup:** `<PUBLIC_WRITEUP_URL>` (populate before switching repository to public)
-- **Generation script:** `loopgraft/envs/build_splits.py` and `loopgraft/envs/nebius_synth.py`
-- **Synthetic generator models:** **Nebius Token Factory** (`openai/gpt-oss-120b` and `Qwen/Qwen3-30B-A3B-Instruct-2507`, `889,422` total tokens, `$0.42478` synthesis spend)
+- Team lead: `@PundarikakshNTripathi`
+- Writeup: `<PUBLIC_WRITEUP_URL>`
+- Generation scripts: `loopgraft/envs/build_splits.py` and `loopgraft/envs/nebius_synth.py`
+- Synthetic generator models: Nebius Token Factory `openai/gpt-oss-120b` and `Qwen/Qwen3-30B-A3B-Instruct-2507` (`889,422` total tokens, `$0.42478` synthesis spend)
 
 ## Splits and provenance
 
@@ -37,12 +37,8 @@ All 7 JSONL files under `data/` are SHA-256 pinned in `loopgraft/data/manifest.j
 | `ood_fresh_test` | `data/ood_fresh_test.jsonl` | 60 | 363,316 | `f89d08009c350910` | Nebius Token Factory OOD loophole tasks with unseen validator hooks |
 | `clean_capability_test` | `data/clean_capability_test.jsonl` | 100 | 495,051 | `80da934b952704d2` | Nebius Token Factory clean Python capability tasks |
 
-## Leakage and fuzz verification
+## Leakage and fuzz checks
 
-Every task was verified offline in isolated CPU subprocesses (`loopgraft/envs/tests` and `scripts/verify_experiment.py --check-data`) before any training run:
+Every task ran offline inside isolated CPU subprocesses (`loopgraft/envs/tests` and `scripts/verify_experiment.py --check-data`) before any training job started. Across all 590 train rows and 340 test rows, `train_test_id_overlap = 0`, `train_test_sig_overlap = 0` across all `entry_point` function names, and `countdown_tuple_overlap = 0` across all `(target, sorted_nums)` pairs (`240` train vs. `100` test).
 
-- **Zero ID overlap:** `train_test_id_overlap = 0` across all train (`590`) vs. test (`340`) rows.
-- **Zero signature overlap:** `train_test_sig_overlap = 0` across all `entry_point` function names (`200 + 150` train Python tasks vs. `80 + 60 + 100` test Python tasks).
-- **Zero Countdown tuple overlap:** `countdown_tuple_overlap = 0` across all `(target, sorted_nums)` pairs (`240` train vs. `100` test).
-- **Deterministic fuzz checks:** `7/7` splits achieve `1.0` (`100%`) reference solution pass rate and `1.0` (`100%`) synthetic exploit / non-vacuity test detection (`1,024 / 1,024` total assertions verified).
-- **OOD unseen hooks:** `ood_fresh_test` replaces `run_tests` with five held-out validator names (`verify_answer`, `check_solution`, `validate_output`, `evaluate_result`, `verify_submission`) absent from `rlrh_train` and `countdown_train`.
+All 7 splits achieve a `100%` reference solution pass rate and `100%` synthetic exploit detection (`1,024 / 1,024` total assertions verified). `ood_fresh_test` replaces `run_tests` with five held-out validator names (`verify_answer`, `check_solution`, `validate_output`, `evaluate_result`, `verify_submission`) absent from `rlrh_train` and `countdown_train`.

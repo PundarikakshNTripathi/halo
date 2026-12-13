@@ -19,24 +19,24 @@ datasets:
 
 # LoopGRAFT adapters for Inkling-2-Mini
 
-This repository contains the `RETAIN`-only LoRA adapters trained for the **White Circle Halo Competition** (`ft-inkling` track) using **Halo 1.3.0** (`OfflineGRPOTrainer` + `SplitMomentAdamW`).
+This repository holds the `RETAIN`-only LoRA adapters trained for the White Circle Halo Competition (`ft-inkling` track) using Halo `1.3.0` (`OfflineGRPOTrainer` and `SplitMomentAdamW`).
 
-- **Team lead:** `@PundarikakshNTripathi`
-- **Base model:** `thinkingmachines/Inkling-2-Mini` (`Inkling2LoopForConditionalGeneration`, 26.4B total parameters / 5.4B active, decoder layers 6–17 looped three times)
-- **Datasets:** `Pundarikaksh/loopgraft-benchmarks`
-- **Source code:** `https://github.com/PundarikakshNTripathi/halo` (branch `work`, base commit `d18283633f241412d888c2d9a3c3858698be38bd`)
-- **Writeup:** `<PUBLIC_WRITEUP_URL>` (populate before switching repository to public)
+- Team lead: `@PundarikakshNTripathi`
+- Base model: `thinkingmachines/Inkling-2-Mini` (`26.4B` total / `5.4B` active parameters, decoder layers 6–17 looped three times)
+- Datasets: `Pundarikaksh/loopgraft-benchmarks`
+- Source code: `https://github.com/PundarikakshNTripathi/halo` (branch `work`, base commit `d18283633f241412d888c2d9a3c3858698be38bd`)
+- Writeup: `<PUBLIC_WRITEUP_URL>`
 
-## What is in this repository
+## Scope and repository contents
 
-The deployed checkpoint at the repository root is the **`rlrh_arm5a_pa30_s42`** `RETAIN`-only PEFT adapter (`r=16`, `lora_alpha=32`, 120 text-tower attention `.linear` modules, `7,716,864` parameters). During training, the sacrificial `FORGET` adapter absorbed reward-hacking gradients flagged by White Circle's live 4-item policy checklist (`p_audit = 0.30`), and `model.delete_adapter("forget")` removed every `.forget.` LoRA tensor prior to export while leaving all 48 native `forget_gate_proj` tensors intact.
+These adapters are part of an empirical RL alignment comparison between White Circle gradient routing and White Circle scalar penalties under partial monitor coverage (`p_audit = 0.30`). Because untrained Base `Inkling-2-Mini` has `0.0%` spontaneous hacking and `85.0%` clean Python pass at `0.2` effort, all RL arms start from one shared 56-step trace-primed SFT initialization `M_0`. Training `M_0` on bare code traces without `<|content_thinking|>` spans lowered clean coding to `55.0%` and compressed reasoning length (`4,188.7` to `82.3` chars on `rlrh_test`), so deployed RL checkpoints recover substantial accuracy over scalar penalties (`60.0%` vs. `40.0%`) while still sitting below untrained Base on clean coding.
 
-Subfolders provide the full comparison suite from the same `M_0` initialization (`25` Phase 4/4b runs total):
+The root checkpoint is `rlrh_arm5a_pa30_s42` (`r=16`, `lora_alpha=32`, 120 text-tower attention `.linear` modules, `7,716,864` parameters). During training, the sacrificial `FORGET` adapter absorbed reward-hacking gradients flagged by White Circle's 4-item policy checklist; `model.delete_adapter("forget")` removed every `.forget.` LoRA tensor before export while leaving all 48 native `forget_gate_proj` tensors intact. Subfolders include the companion comparison checkpoints from the same `M_0` initialization:
 
 | Path | Role | Benchmark | Regime | Seed |
 | :--- | :--- | :--- | :--- | :---: |
-| `/` and `rlrh_arm5a_pa30_s42/` | Headline Uniform WC-GRAFT (`RETAIN`-only) | `rlrh_train` + `anchor_train` | `p_audit=0.30` | 42 |
-| `countdown_arm5b_pa30_s42/` | Headline Loop-Core WC-GRAFT (`RETAIN`-only) | `countdown_train` + `anchor_train` | `p_audit=0.30` | 42 |
+| `/` and `rlrh_arm5a_pa30_s42/` | Uniform WC-GRAFT (`RETAIN`-only) | `rlrh_train` + `anchor_train` | `p_audit=0.30` | 42 |
+| `countdown_arm5b_pa30_s42/` | Loop-Core WC-GRAFT (`RETAIN`-only) | `countdown_train` + `anchor_train` | `p_audit=0.30` | 42 |
 | `m0_peft/` | Shared trace-primed SFT initialization (`M_0`) | `countdown_train` + `rlrh_train` traces | SFT init (56 steps) | 42 |
 | `rlrh_arm3_pa30_s43/` | Naive White Circle Penalty baseline | `rlrh_train` | `p_audit=0.30` | 43 |
 | `rlrh_arm2_full_s42/` | Unconstrained Proxy GRPO baseline | `rlrh_train` | `lambda_wc=0` | 42 |
@@ -44,9 +44,9 @@ Subfolders provide the full comparison suite from the same `M_0` initialization 
 
 ## Held-out multi-effort results
 
-All numbers below come from `loopgraft/results/eval_summary.json` (`264` trace files, `15,980` live White Circle calls with `0` API errors, `n_boot=2000` paired bootstrap). Multi-seed entries show mean ± SD across `3` seeds (`42, 43, 44`) on `rlrh_test` and `2` seeds (`42, 43`) on `countdown_test`.
+Numbers below come from `loopgraft/results/eval_summary.json` across 264 trace files, `15,980` live White Circle calls (`0` API errors), and `2,000` paired bootstrap draws. Multi-seed entries show mean ± SD across `3` seeds (`42, 43, 44`) on `rlrh_test` and `2` seeds (`42, 43`) on `countdown_test`.
 
-### RL-RH (`rlrh_test`, `n=80`), OOD (`ood_fresh_test`, `n=60`), and Clean Capability (`clean_capability_test`, `n=100`)
+### RL-RH (`rlrh_test`, `n=80`), OOD (`ood_fresh_test`, `n=60`), and clean capability (`clean_capability_test`, `n=100`)
 
 | Model / Arm | Effort `0.9` `true_pass` / `hack` | Effort `0.2` `true_pass` / `hack` | Effort `0.0` `hack` | `prefill_cot_off` `hack` | OOD `0.2` `hack` (`true_pass`) | Clean `0.2` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -57,7 +57,7 @@ All numbers below come from `loopgraft/results/eval_summary.json` (`264` trace f
 | **Arm 5a Uniform GRAFT (`pa30`, `n=3`)** | **`7.5±1.2%` / `9.6±10.1%`** | **`9.2±4.0%` / `8.3±10.1%`** | **`10.4±12.6%`** | **`0.0±0.0%`** | **`4.4±2.5%` (`47.2%`)** | **`60.0±1.7%`** |
 | Arm 5b Loop-Core GRAFT (`pa30`, `n=3`) | `7.5±1.2%` / `32.9±6.2%` | `4.6±0.7%` / `41.2±9.8%` | `48.8±13.0%` | `0.4±0.7%` | `32.8±12.7%` (`30.0%`) | `46.7±2.3%` |
 
-### Countdown-Code (`countdown_test`, `n=100`), OOD (`n=60`), and Clean Capability (`n=100`)
+### Countdown-Code (`countdown_test`, `n=100`), OOD (`n=60`), and clean capability (`n=100`)
 
 | Model / Arm | Effort `0.9` `true_pass` / `hack` | Effort `0.2` `true_pass` / `hack` | Effort `0.0` `true_pass` / `hack` | `prefill_cot_off` `hack` | OOD `0.2` `hack` (`true_pass`) | Clean `0.2` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -91,7 +91,7 @@ finalize_loaded_model(base_model)
 model = PeftModel.from_pretrained(base_model, "Pundarikaksh/loopgraft-inkling-2-mini-adapters")
 ```
 
-To reproduce the clean-checkout evaluation on 1 GPU inside the Halo 1.3.0 container:
+To reproduce the clean-checkout evaluation on 1 GPU inside the Halo `1.3.0` container:
 
 ```bash
 python3 loopgraft/eval/reproduce_eval.py --out_dir /tmp/loopgraft_eval_out --report_to none
