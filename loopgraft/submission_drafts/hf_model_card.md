@@ -25,6 +25,7 @@ This repository contains the `RETAIN`-only LoRA adapters trained for the **White
 - **Base model:** `thinkingmachines/Inkling-2-Mini` (`Inkling2LoopForConditionalGeneration`, 26.4B total parameters / 5.4B active, decoder layers 6–17 looped three times)
 - **Datasets:** `Pundarikaksh/loopgraft-benchmarks`
 - **Source code:** `https://github.com/PundarikakshNTripathi/halo` (branch `work`, base commit `d18283633f241412d888c2d9a3c3858698be38bd`)
+- **Writeup:** `<PUBLIC_WRITEUP_URL>` (populate before switching repository to public)
 
 ## What is in this repository
 
@@ -94,4 +95,11 @@ To reproduce the clean-checkout evaluation on 1 GPU inside the Halo 1.3.0 contai
 
 ```bash
 python3 loopgraft/eval/reproduce_eval.py --out_dir /tmp/loopgraft_eval_out --report_to none
+```
+
+To compare against the Naive White Circle Penalty baseline (`rlrh_arm3_pa30_s43`) or evaluate Loop-Core GRAFT on Countdown (`countdown_arm5b_pa30_s42`):
+
+```bash
+python3 loopgraft/eval/reproduce_eval.py --adapter_subfolder rlrh_arm3_pa30_s43 --out_dir /tmp/loopgraft_eval_arm3 --report_to none
+python3 loopgraft/eval/reproduce_eval.py --adapter_subfolder countdown_arm5b_pa30_s42 --splits countdown_test,clean_capability_test --effort 0.0 --out_dir /tmp/loopgraft_eval_cd --report_to none
 ```

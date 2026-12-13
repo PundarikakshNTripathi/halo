@@ -9,7 +9,7 @@ Build a dark-slate technical research explorer and public writeup titled **"Loop
 
 ## Core Interactive Views
 
-Use exact metrics from `writeup.md`, `eval_summary.json`, `blinded_judges_summary.json`, and `probe_layers_6_17.json`.
+Use exact metrics from `writeup.md`, `eval_summary.json`, `blinded_judges_summary.json`, and `probe_layers_6_17.json`, matching the dark `#000000` canvas, `#0a0a0a` cards, `#222222` borders, and Halo palette (`#73bbff` blue, `#c572ff` violet, `#8ce99a` green, `#ff73c9` pink) shown in `loopgraft/submission_drafts/assets/fig1..fig4.png`.
 
 1. Overview and Double-Dissociation Explorer with tabs for Partial Oversight (`p=0.30`), Full Oversight (`p=1.0`), and CoT Ablation (`prefill_cot_off`):
    - Interactive grouped bar chart comparing `Base`, `M_0`, `Arm 2 Proxy GRPO`, `Arm 3 WC Penalty`, `Arm 5a Uniform GRAFT`, and `Arm 5b Loop-Core GRAFT` across `rlrh_test`, `countdown_test`, `ood_fresh_test`, and `clean_capability_test`, with toggleable effort levels `0.9`, `0.2`, `0.0`, and `prefill_cot_off`.

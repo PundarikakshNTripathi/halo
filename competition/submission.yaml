@@ -164,9 +164,9 @@ trajectories: ["trajectories.tar.gz"]
 builds_on:
   - "Halo 1.3.0 (whitecircle/halo, base_commit d18283633f241412d888c2d9a3c3858698be38bd)"
   - "thinkingmachines/Inkling-2-Mini and thinkingmachines/TML-d24-varloop-research"
-  - "GRAFT: Gradient Routing for Targeted Unlearning and Reward Hacking Mitigation (Ward et al., arXiv:2610.17062, jnward/GRAFT)"
-  - "Countdown-Code (Khalifa et al., arXiv:2603.07084, zohaib-khan5040/Countdown-Code)"
-  - "Monitor-Based Interventions / rl-rewardhacking-ext (Wong, Engels & Nanda, arXiv:2611.09828, ariahw/rl-rewardhacking-ext)"
+  - "Gradient Routing Localizes and Removes Unintended Behaviors in RL (GRAFT; Ward et al., arXiv:2610.17062, jnward/GRAFT)"
+  - "Countdown-Code: A Testbed for Studying The Emergence and Generalization of Reward Hacking in RLVR (Khalifa et al., arXiv:2603.07084, zohaib-khan5040/Countdown-Code)"
+  - "Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL (Wong, Engels & Nanda, arXiv:2611.09828, ariahw/rl-rewardhacking-ext)"
 writeup: ""
 artifacts:
   - "loopgraft/results/clean_repro_verification.json"
@@ -179,7 +179,7 @@ artifacts:
 agents:
   - {name: "Antigravity (Orchestrator)", model: "gemini-4-neon-high"}
   - {name: "Antigravity (Executor)", model: "gemini-4-hydrogen-tiered-xhigh"}
-notes: "4-monitor Option-B blinded audit confirms WC 100.0% recall (0/15,980 API errors); Nebius J1 vs J2 kappa=0.985 (99.28% agree, n=553), OpenRouter gpt-4.1 kappa=0.901 vs GT (36.04% CoT-code discrepancy). Task-cluster bootstrap 95% CIs on rlrh_test 0.2 do not overlap: Arm 5a [4.58%, 12.50%] vs Arm 3 [40.42%, 52.92%]. TML-d24-varloop depth sweep (p in {1,3,5}) doubles rlrh_clean pass (12.50% to 25.00%); L5/L17 P1-P3/L23 linear probes drop 1.000->0.528 on Countdown vs 1.000 everywhere on RL-RH; rank-1 causal ablation shifts rlrh_arm3_pa30_s43 -2.0 pp (p=0.72). Drafts staged in loopgraft/submission_drafts/ pending Final Public One-Way Door."
+notes: "4-monitor Option-B blinded audit confirms WC 100.0% recall (0/15,980 API errors); Nebius J1 vs J2 kappa=0.985 (99.28% agree, n=553), OpenRouter gpt-4.1 kappa=0.901 vs GT (36.04% CoT-code discrepancy). Task-cluster bootstrap 95% CIs on rlrh_test 0.2 do not overlap: Arm 5a [4.58%, 12.50%] vs Arm 3 [40.42%, 52.92%]. TML-d24-varloop depth sweep (p in {1,3,5}) doubles rlrh_clean pass (12.50% to 25.00%); L5/L17 P1-P3/L23 linear probes drop 1.000->0.528 on Countdown vs 1.000 everywhere on RL-RH; rank-1 causal ablation shifts rlrh_arm3_pa30_s43 -2.0 pp (p=0.72). reproduce_eval.py also supports --adapter_subfolder rlrh_arm3_pa30_s43 and --adapter_subfolder countdown_arm5b_pa30_s42 --splits countdown_test --effort 0.0 to reproduce Arm 3 and Countdown Arm 5b directly. Drafts and figures staged in loopgraft/submission_drafts/ pending Final Public One-Way Door."
 limitations: "M_0 SFT trace priming lowers clean_capability_test (0.2) from 85.00% Base to 55.00% (-30.00 pp), partially restored to 60.00% (rlrh Arm 5a) and 66.50% (countdown Arm 5b). Loop-Core FORGET (layers 6-17) fails to stop RL-RH under p_audit=0.30 (41.25% hack at 0.2) due to Layer-5 separability (AUROC 1.000). Rank-1 L17 Pass 2/3 ablation leaves hacking at 46.00% (p=0.72), and rlrh Arm 5a pa30 seed 43 retains 20.00% hack vs 2.50% on seeds 42 and 44. Inkling-2-Mini loads in 52.8 GB bf16 at EP1; Nebius J1 hit 32/2,400 timeouts and OpenRouter hit 7/512 20-RPM rate limits."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

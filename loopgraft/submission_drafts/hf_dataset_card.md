@@ -19,6 +19,7 @@ tags:
 This dataset repository holds the 7 deterministic, contamination-verified splits used to train and evaluate LoopGRAFT on `thinkingmachines/Inkling-2-Mini` for the **White Circle Halo Competition** (`ft-inkling` track, trained with **Halo 1.3.0**).
 
 - **Team lead:** `@PundarikakshNTripathi`
+- **Writeup:** `<PUBLIC_WRITEUP_URL>` (populate before switching repository to public)
 - **Generation script:** `loopgraft/envs/build_splits.py` and `loopgraft/envs/nebius_synth.py`
 - **Synthetic generator models:** **Nebius Token Factory** (`openai/gpt-oss-120b` and `Qwen/Qwen3-30B-A3B-Instruct-2507`, `889,422` total tokens, `$0.42478` synthesis spend)
 

@@ -17,8 +17,8 @@ CODE_DIR = REF_DIR / "code"
 GUIDE_DIR = REF_DIR / "competition_guide"
 
 PAPERS = [
-    ("2610.17062", "graft_ward_hu_anthropic_2026", "GRAFT: Gradient Routing Adapter Fine-Tuning"),
-    ("2611.09828", "wong_engels_nanda_neurips2026", "Designing Effective Monitor-Based Interventions (NeurIPS 2026)"),
+    ("2610.17062", "graft_ward_hu_anthropic_2026", "Gradient Routing Localizes and Removes Unintended Behaviors in RL"),
+    ("2611.09828", "wong_engels_nanda_neurips2026", "Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL"),
     ("2603.07084", "countdown_code_khalifa_2026", "Countdown-Code: Emergence & Generalization of Reward Hacking"),
     ("2612.04113", "bengio_undetected_violations_dec2026", "Reward Optimization Favors Undetected Violations & Motivated Reasoning"),
     ("2610.29734", "anwar_monitorability_trainable_2026", "Monitorability Is Trainable: Post-Training for CoT Monitorability"),

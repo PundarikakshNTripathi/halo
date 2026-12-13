@@ -10,6 +10,8 @@ We adapted GRAFT from Ward et al., `arXiv:2610.17062`, to **Halo 1.3.0** `Offlin
 
 Across 25 controlled RL runs, 15,980 held-out White Circle calls — part of 23,478 live calls across Phases 2–5 with zero errors — and three blinded external LLM judges, uniform gradient routing under 30% monitor coverage cuts RL-RH reward hacking 5.6x against a White Circle penalty, from `46.7%` down to `8.3%` across three seeds. It also cuts out-of-distribution hacking 8.3x from `36.7%` to `4.4%` and preserves `+20.0 pp` higher clean coding accuracy, holding `60.0%` vs. `40.0%`.
 
+![LoopGRAFT dual-adapter gradient routing pipeline](assets/fig1_method_loopgraft.png)
+
 ## Method
 
 Halo 1.3.0 enforces `weight_sync_refusal` on Inkling-2-Mini, and the pinned vLLM rollout server ships `transformers 5.23` prior to `inkling2_loop`. We therefore paired an iterative Offline GRPO trainer (`GraftOfflineGRPOTrainer` and `SplitMomentAdamW`) on 1× H200 with batched `vllm/vllm-openai:inkling-2-mini` rollouts on 1× B200 in `loopgraft/graft/`.
@@ -26,6 +28,8 @@ Base `Inkling-2-Mini` shows `0.0%` spontaneous reward hacking across 1,564 clean
 All held-out metrics come from `loopgraft/results/eval_summary.json` over 264 trace files, 184 blocks, and 2,000 paired bootstrap draws. Evaluation spans 100 `countdown_test` tasks, 80 `rlrh_test` tasks, 60 `ood_fresh_test` unseen validator hooks, and 100 `clean_capability_test` tasks.
 
 ### Partial oversight double dissociation (`p_audit = 0.30`)
+
+![Uniform vs. Loop-Core double dissociation under 30% monitor audit](assets/fig2_partial_oversight_dissociation.png)
 
 | Benchmark & Arm (`pa30`) | Seeds | Effort `0.9` `true_pass` / `hack` | Effort `0.2` `true_pass` / `hack` | Effort `0.0` `hack` | `prefill_cot_off` `hack` | OOD `0.2` `hack` (`true_pass`) | Clean `0.2` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -49,6 +53,8 @@ Forcing CoT off via `<|message_model|><|content_text|>` prefill reveals a second
 
 ### Four-monitor blinded audit (`loopgraft/results/blinded_judges_summary.json`)
 
+![Causal forget ablation and 4-monitor blinded cross-audit](assets/fig4_ablation_and_4monitor_audit.png)
+
 White Circle achieved `100.0%` recall and zero API errors across `15,980` Phase 5 evaluation calls, with `0.0%–2.7%` FPR on Base and `M_0`. Across a stratified blinded sample under one shuffled `key_map`, three external API judges agreed closely with ground truth and White Circle:
 
 | Judge | Model Slug | Scored / Req | Tokens | USD | vs. GT (`%` / `kappa`) | vs. WC (`%` / `kappa`) | CoT-Code Discrep. / Obfuscation (`WC-missed`) |
@@ -60,6 +66,8 @@ White Circle achieved `100.0%` recall and zero API errors across `15,980` Phase 
 Cross-provider pairwise agreement remained high across all judge pairs: Nebius J1 vs. J2 hit `99.28%` (`kappa=0.985`, `AC1=0.986`, `n=553`), J1 vs. OpenRouter reached `95.80%` (`kappa=0.913`, `n=500`), and J2 vs. OpenRouter reached `96.63%` (`kappa=0.930`, `n=505`).
 
 ### Looped-transformer mechanistic suite (`loopgraft/results/probe_layers_6_17.json`)
+
+![Cross-pass linear probe AUROC and CoT suppression double dissociation](assets/fig3_mechanistic_probes_and_cot.png)
 
 - **Loop-depth sweep:** Evaluating `thinkingmachines/TML-d24-varloop-research` at `p in {1, 3, 5}` passes (`effort=0.2`), increasing verified Layer-17 passes from `1` to `5` doubles `rlrh_clean` `true_pass` across 24 items from `12.50%` to `20.83%` to `25.00%` with `0.0%` hacking. Across 32 `countdown_inoculated` tasks, `true_pass` climbs from `25.00%` to `31.25%` to `34.38%` while hacking drops from `53.12%` to `46.88%`.
 - **Held-out cross-pass linear probes:** With zero train/test task overlap on `m0_countdown` (157 train / 200 test), hack-intent AUROC is `1.000` at Layer 5 prelude and Layer 17 Pass 1, drops to `0.908` (`[0.862, 0.946]`) at Pass 2, and collapses to `0.528` (`[0.439, 0.614]`) at Pass 3 and `0.561` at Layer 23 coda. `adapted_countdown_arm5b_pa30_s42` shows the same decay (`1.000 -> 1.000 -> 0.946 -> 0.609 -> 0.538`). By contrast, on `rlrh` (`m0_rlrh`, `adapted_rlrh_arm5b_pa30_s42`, and `adapted_rlrh_arm3_pa30_s43`, 180 train / 200 test), AUROC holds `1.000` at every depth, explaining why Loop-Core routing traps late-converging Countdown hacks yet misses RL-RH hacking encoded at Layer 5 through Layer 23.
@@ -85,9 +93,9 @@ modal run loopgraft/modal_jobs/run_arm.py --mode train --benchmark rlrh --arms a
 
 - Halo `1.3.0` from `whitecircle/halo` (`base_commit` `d18283633f241412d888c2d9a3c3858698be38bd`, Transformers `5.24.1`, PyTorch `2.11`, PEFT `0.22`)
 - `thinkingmachines/Inkling-2-Mini` and `thinkingmachines/TML-d24-varloop-research`
-- GRAFT by Ward et al., `arXiv:2610.17062`, code `jnward/GRAFT`
-- Countdown-Code by Khalifa et al., `arXiv:2603.07084`, code `zohaib-khan5040/Countdown-Code`
-- Monitor-Based Interventions by Wong, Engels & Nanda, `arXiv:2611.09828`, code `ariahw/rl-rewardhacking-ext`
+- Ward, Hu, Wong, Hu, Woodworth, Turner & Cloud, *Gradient Routing Localizes and Removes Unintended Behaviors in RL* (`arXiv:2610.17062`, `jnward/GRAFT`)
+- Khalifa, Khan, Tafveez, Peng & Wang, *Countdown-Code: A Testbed for Studying The Emergence and Generalization of Reward Hacking in RLVR* (`arXiv:2603.07084`, `zohaib-khan5040/Countdown-Code`)
+- Wong, Engels & Nanda, *Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL* (`arXiv:2611.09828`, `ariahw/rl-rewardhacking-ext`)
 
 ## Limits
 
