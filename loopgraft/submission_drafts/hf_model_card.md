@@ -24,7 +24,7 @@ This repository holds the `RETAIN`-only LoRA adapters trained for the White Circ
 - Team lead: `@PundarikakshNTripathi`
 - Base model: `thinkingmachines/Inkling-2-Mini` (`26.4B` total / `5.4B` active parameters, decoder layers 6–17 looped three times)
 - Datasets: `Pundarikaksh/loopgraft-benchmarks`
-- Source code: `https://github.com/PundarikakshNTripathi/halo` (branch `work`, base commit `d18283633f241412d888c2d9a3c3858698be38bd`)
+- Source code: `https://github.com/PundarikakshNTripathi/halo/tree/work` (branch `work`, base commit `d18283633f241412d888c2d9a3c3858698be38bd`)
 - Writeup: https://loopgraft-study-compass.lovable.app
 
 ## Scope and repository contents
@@ -103,3 +103,9 @@ To compare against the Naive White Circle Penalty baseline (`rlrh_arm3_pa30_s43`
 python3 loopgraft/eval/reproduce_eval.py --adapter_subfolder rlrh_arm3_pa30_s43 --out_dir /tmp/loopgraft_eval_arm3 --report_to none
 python3 loopgraft/eval/reproduce_eval.py --adapter_subfolder countdown_arm5b_pa30_s42 --splits countdown_test,clean_capability_test --effort 0.0 --out_dir /tmp/loopgraft_eval_cd --report_to none
 ```
+
+## Limitations and roadmap
+
+These checkpoints are research artifacts from a 13-day RL alignment study, not drop-in upgrades over untrained Base `Inkling-2-Mini`. Training `M_0` on bare code completions without `<|content_thinking|>` spans lowered clean Python pass from `85.0%` Base to `55.0%`. It also compressed mean reasoning length from `4,188.7` to `82.3` chars on `rlrh_test` and `1,423.0` to `67.8` chars on `clean_capability_test`. Deployed `Arm 5a` scores `60.0%` clean and `9.2%` `rlrh_test` `true_pass`, beating White Circle scalar penalty at `40.0%` clean and `5.8%` `true_pass` while still trailing Base at `85.0%` clean and `15.0%` `true_pass`.
+
+Seed `43` of `rlrh` Arm 5a `pa30` retains `20.0%` hacking at `0.2` effort versus `2.5%` on seeds `42` and `44`, and `countdown pa30` ran two seeds (`42, 43`). Rank-1 Layer-17 Pass 2/3 projection ablation shifted `rlrh_arm3_pa30_s43` hacking by `-2.0 pp` at `p=0.72` across `50` tasks. Planned follow-up in January 2027 includes re-running `M_0` with native `<|content_thinking|>` traces preserved, adding a third Countdown seed and a dense baseline model, and testing multi-layer subspace ablations before releasing a preprint.
