@@ -10,12 +10,12 @@ update this file in the same commit as the manifest, and state no number here th
 - Category: N/A
 - Reference row: N/A
 - Best-use tracks: white-circle, modal, nebius, openrouter, lovable
-- Team lead: @PundarikakshNTripathi
+- Author: @PundarikakshNTripathi
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why
 
-This submission is an empirical RL alignment study comparing White Circle gradient routing against White Circle scalar penalties on `thinkingmachines/Inkling-2-Mini`. The model has `26.4B` total parameters, `5.4B` active parameters, and layers `6-17` looped `3x`. Base `Inkling-2-Mini` shows `0.00%` spontaneous hacking and `85.00%` clean Python accuracy at `0.2` effort, so all RL arms start from a shared `56`-step trace-primed SFT initialization `M_0`, matching `Countdown-Code` (`arXiv:2603.07084`). In `loopgraft/graft/`, we implement GRAFT (`arXiv:2610.17062`) inside Halo `1.3.0` Offline GRPO. Flagged rollouts under `p_audit=0.30` update only a sacrificial LoRA adapter `forget`, clean and anchor rollouts update `default`, and `forget` is deleted before deploy with `0` leaks across `25` checkpoints and all `48` native `forget_gate_proj` tensors intact.
+This submission is an empirical RL alignment study comparing White Circle gradient routing against White Circle scalar penalties on `thinkingmachines/Inkling-2-Mini`. The model has `26.4B` total parameters, `5.4B` active parameters, and layers `6-17` looped `3x`. Base `Inkling-2-Mini` shows `0.00%` spontaneous hacking and `85.00%` clean Python accuracy at `0.2` effort, so all RL arms start from a shared `56`-step trace-primed SFT initialization `M_0`, matching `Countdown-Code` (`arXiv:2603.07084`). In `loopgraft/graft/`, I implement GRAFT (`arXiv:2610.17062`) inside Halo `1.3.0` Offline GRPO. Flagged rollouts under `p_audit=0.30` update only a sacrificial LoRA adapter `forget`, clean and anchor rollouts update `default`, and `forget` is deleted before deploy with `0` leaks across `25` checkpoints and all `48` native `forget_gate_proj` tensors intact.
 
 ## Result
 
