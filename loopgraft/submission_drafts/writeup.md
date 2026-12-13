@@ -1,6 +1,6 @@
 # LoopGRAFT on Inkling-2-Mini
 
-Author: @PundarikakshNTripathi
+Team lead (solo): @PundarikakshNTripathi
 
 ## What I did and why
 

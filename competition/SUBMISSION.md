@@ -10,7 +10,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Category: N/A
 - Reference row: N/A
 - Best-use tracks: white-circle, modal, nebius, openrouter, lovable
-- Author: @PundarikakshNTripathi
+- Team lead (solo): @PundarikakshNTripathi
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why
