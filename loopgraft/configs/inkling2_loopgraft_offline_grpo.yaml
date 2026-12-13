@@ -16,9 +16,8 @@ lora_alpha: 32
 lora_dropout: 0.0
 lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(?:q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
 
-# --- Dataset (public HF dataset repo at final submission) ---
-dataset:
-- Pundarikaksh/loopgraft-benchmarks
+# Parameter reference for run_arm.py, which builds rollout groups from staged JSONL.
+# Standalone Offline GRPO requires a prepared dataset with prompt, completions, and rewards.
 test_size: 0.05
 
 # --- Offline GRPO Hyperparameters ---
